@@ -343,6 +343,49 @@ canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* new flow (Section 1): blue found card, green source tiles, How it works, reading bar,
+   tests found / removed, verification banner with a border that fills, booking status */
+.found.b{border-color:var(--pri);background:var(--pri-soft)}
+.found.b .from{color:var(--pri)}
+.found.b .ic{color:var(--pri)}
+.found .incl-s b{color:var(--pri);font-weight:600}
+.userow{display:flex;gap:10px;align-items:center}
+.userow .cta{flex:1;border-radius:999px;padding:12px}
+.eye{flex:none;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px var(--pri);display:grid;place-items:center;color:var(--pri);transition:transform .12s}
+.eye:active{transform:scale(.92)}
+.eye .i{width:20px;height:20px}
+.tiles.g .tile{background:var(--green-soft);box-shadow:inset 0 0 0 1.5px #7fcf98;color:var(--green)}
+.tiles.g .tile .ic{color:var(--green)}
+.how{display:flex;flex-direction:column;gap:12px}
+.how ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.how li{display:flex;gap:12px;position:relative;padding-bottom:14px}
+.how li:not(:last-child)::before{content:"";position:absolute;left:13.5px;top:31px;bottom:3px;width:1.5px;background:var(--line)}
+.how .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:12.5px;font-weight:700}
+.how .t{font-size:13.5px}
+.rbar{position:relative;height:8px;border-radius:4px;background:var(--line);margin:6px 0 2px}
+.rbar .rf{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:4px;background:var(--pri);transition:width .5s}
+.rbar .rp{position:absolute;top:50%;left:22px;translate:-50% -50%;background:var(--pri);color:#fff;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;transition:left .5s;font-variant-numeric:tabular-nums}
+.chk b{font-weight:600}
+.card.tf{background:var(--pri-soft);border-color:transparent}
+.card.tf .ic,.card.gone .ic{background:#fff;color:#d9861a}
+.card.gone .ic{color:var(--muted)}
+.ib.x{background:#fff;color:var(--pri)}
+.ib.x:hover{color:var(--red)}
+.ib.plus{color:var(--pri);box-shadow:inset 0 0 0 1.5px var(--line)}
+@property --vp{syntax:'<percentage>';inherits:false;initial-value:0%}
+.vwrap{border-radius:24px;padding:2.5px;background:conic-gradient(from -90deg,var(--green) var(--vp),#dfe3ea 0)}
+.vwrap.run{animation:vfill var(--vdur,9s) linear forwards}
+.vwrap.ok{animation:none;background:var(--green)}
+@keyframes vfill{to{--vp:100%}}
+.vbanner{border-radius:22px;background:#fff;padding:11px 14px 11px 11px;display:flex;gap:12px;align-items:center}
+.vbanner .vic{flex:none;width:36px;height:36px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center}
+.vbanner .vic .i{width:18px;height:18px}
+.vbanner .t{font-size:13.5px}
+.vbanner .s{font-size:11.5px}
+.wline{font-size:12.5px;color:var(--muted);margin:-6px 0 0;line-height:1.45}
+.wline .link{font-size:12.5px;text-decoration:underline}
+.card.stat2{justify-content:space-between;padding:12px 14px}
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -375,6 +418,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-in
   <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
   <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
   <symbol id="i-restart" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
 </svg>
 
 <div class="bar">
@@ -383,31 +428,36 @@ canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-in
   <button class="ctl" id="snd" aria-pressed="true" aria-label="Sound"><svg class="i" aria-hidden="true"><use href="#i-sound"/></svg><span class="tx">Sound on</span></button>
   <button class="ctl" id="restart" aria-label="Restart"><svg class="i" aria-hidden="true"><use href="#i-restart"/></svg><span class="tx">Restart</span></button>
 </div>
-<p class="paths">Two ways in: use the suggested prescription, or upload one to see an unsure test and a name that needs matching.</p>
+<p class="paths">Two ways in: use the prescription we found, or upload one to watch the AI read it.</p>
 
 <div class="phone" id="phone">
   <button class="back" id="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <div class="prog" aria-hidden="true"><div class="track"></div><div class="fill" id="fill"></div><div class="knob" id="knob">Upload</div></div>
 
   <div class="screens">
     <!-- 1 Upload -->
     <section class="screen on" data-step="Upload">
       <h2>Upload your prescription</h2>
-      <p class="sub">We'll read it and fill in everything for you.</p>
-      <div class="found">
-        <div class="from"><svg class="i" aria-hidden="true"><use href="#i-check-c"/></svg>From your most recent consultation with us</div>
-        <div class="row"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-rx"/></svg></div><div class="col"><div class="t">Prescription · Dr. A. Mehta</div><div class="s" style="color:#2f6b47">CNH consultation · 10 Oct 2026</div></div></div>
-        <div class="incl"><div class="s">Includes</div><div class="chipset"><span class="tchip">Complete blood count</span><span class="tchip">Liver profile (LFT)</span><span class="tchip">HbA1c</span></div></div>
-        <button class="cta green" id="useCnh">Use this prescription</button>
+      <div class="found b">
+        <div class="from">CNH prescription found from 10 Oct</div>
+        <div class="row"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-rx"/></svg></div><div class="col"><div class="t">Dr. A. Mehta</div><div class="s incl-s">Includes <b>CBC, LFT, HbA1c</b></div></div></div>
+        <div class="userow"><button class="cta" id="useCnh">Use this</button><button class="eye" id="viewRx" aria-label="View the prescription"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg></button></div>
       </div>
-      <div class="lbl">Or upload a new one using</div>
-      <div class="tiles">
+      <div class="lbl">Or choose from the below sources</div>
+      <div class="tiles g">
         <button class="tile" data-up="camera"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg></span>Camera</button>
         <button class="tile" data-up="gallery"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg></span>Gallery</button>
         <button class="tile" data-up="files"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg></span>Files</button>
-        <button class="tile" data-up="records"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-records"/></svg></span>Health records</button>
+        <button class="tile" data-up="records"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-records"/></svg></span>Records</button>
       </div>
-      <div class="tip">Tip: keep the whole page, doctor's signature and registration number visible.</div>
+      <div class="how">
+        <div class="lbl">How it works</div>
+        <ol>
+          <li><span class="n">1</span><div class="col"><div class="t">Upload</div><div class="s">From one of the listed sources</div></div></li>
+          <li><span class="n">2</span><div class="col"><div class="t">Reading</div><div class="s">AI picks out your tests and checks the details</div></div></li>
+          <li><span class="n">3</span><div class="col"><div class="t">Verification</div><div class="s">We apply benefit, you book slot in meantime</div></div></li>
+          <li><span class="n">4</span><div class="col"><div class="t">Get tested</div><div class="s">At home, or at a lab near you.</div></div></li>
+        </ol>
+      </div>
     </section>
 
     <!-- 2 Reading (uploaded prescriptions only) -->
@@ -416,48 +466,43 @@ canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-in
       <div class="scanwrap" id="scanwrap" aria-hidden="true">
         <div class="paper">
           <div class="hd">
-            <div class="mark" data-k="2"><div class="dn">Dr. R. Kapoor, MD</div><div class="dr">Reg. MH-48210 · Bandra Clinic</div></div>
-            <div style="text-align:right"><div class="dr mark" data-k="3">12 Oct 2026</div><div class="rxs">Rx</div></div>
+            <div class="mark" data-k="1"><div class="dn">Dr. A. Mehta, MD</div><div class="dr">Reg. MH-48210 · Bandra Clinic</div></div>
+            <div style="text-align:right"><div class="dr mark" data-k="2">10 Oct 2026</div><div class="rxs">Rx</div></div>
           </div>
-          <div class="tx"><span class="mark w" data-k="1">Pt: Divya S. · 32 F</span></div>
-          <div class="tx">1. CBC<br>2. HbA1c<br>3. <span class="mark w" data-k="4">Lipid prof. (fasting)</span></div>
+          <div class="tx"><span class="mark" data-k="4">Pt: Divi Sharma · 32 F</span></div>
+          <div class="tx"><span class="mark" data-k="3">1. CBC<br>2. HbA1c<br>3. LFT</span></div>
           <div class="ln" style="width:70%"></div>
           <div class="sig"></div>
           <div class="tint"></div><div class="beam"></div>
         </div>
         <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
       </div>
+      <div class="rbar" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="rbar"><div class="rf" id="rf"></div><span class="rp" id="rp">0%</span></div>
       <div class="checks" id="checks">
-        <div class="chk" data-r="ok"><span class="dot"></span><div>Image is clear</div></div>
-        <div class="chk" data-r="wn"><span class="dot"></span><div>Patient: Divya S.<small>Not on your account, you can match it next</small></div></div>
-        <div class="chk" data-r="ok"><span class="dot"></span><div>Doctor registration verified</div></div>
-        <div class="chk" data-r="ok"><span class="dot"></span><div>Dated within 30 days</div></div>
-        <div class="chk" data-r="wn"><span class="dot"></span><div>3 tests found<small>1 is hard to read, please check it</small></div></div>
+        <div class="chk"><span class="dot"></span><div><b>Image quality:</b> clear</div></div>
+        <div class="chk"><span class="dot"></span><div><b>Doctor registration:</b> verified</div></div>
+        <div class="chk"><span class="dot"></span><div><b>Dated:</b> within 30 days</div></div>
+        <div class="chk"><span class="dot"></span><div><b>Tests found:</b> 3</div></div>
+        <div class="chk"><span class="dot"></span><div><b>Patient:</b> Divi Sharma</div></div>
       </div>
-      <div class="grow"></div>
-      <p class="hint">Takes a few seconds</p>
     </section>
 
     <!-- 3 Review -->
     <section class="screen" data-step="Review" id="rev">
       <h2>Check the details we found</h2>
-      <p class="sub">Remove or add tests before you continue.</p>
-      <div id="patientBox" class="stack8"></div>
-      <div class="sec"><div class="lbl">Tests</div><button class="link" id="editTests" aria-pressed="false">Edit</button></div>
+      <div id="patientBox"></div>
+      <div class="lbl">Tests found</div>
       <div id="testList" class="stack8"></div>
+      <div id="removedBox" class="stack8" hidden><div class="lbl">Tests removed</div><div id="removedList" class="stack8"></div></div>
       <button class="add" id="addTest"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Add a missing test</button>
-      <div class="card ben"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></div><div class="col"><div class="bn">Lab package</div><div class="bc" id="benTxt">Applied · covers all 3 tests</div></div><button class="link" id="benMore">View details</button></div>
       <div class="grow"></div>
       <button class="cta" id="proceed">Submit details</button>
     </section>
 
-    <!-- 4 Slot -->
+    <!-- 4 Slot, while the prescription is verified -->
     <section class="screen" data-step="Slot" id="slotScreen">
-      <h2>Pick your address and slot</h2>
-      <div class="banner" id="banner">
-        <div class="donut"><svg viewBox="0 0 40 40"><circle class="bgc" cx="20" cy="20" r="16"/><circle class="arc" cx="20" cy="20" r="16"/></svg><b>~5m</b></div>
-        <div class="col"><div class="t"><span class="livedot"></span>Approval in progress</div><div class="s">Keep going, we'll notify you when it's done.</div></div>
-      </div>
+      <div class="vwrap" id="vwrap"><div class="vbanner" role="status" aria-live="polite"><span class="vic" id="vIc"><svg class="i" aria-hidden="true"><use href="#i-rx"/></svg></span><div class="col"><div class="t" id="vT">Verifying your prescription</div><div class="s" id="vS">Usually takes 5 mins, you can continue booking in the meantime.</div></div></div></div>
+      <h3>Select preferred mode</h3>
       <div class="modes" id="modes">
         <button class="mode sel" data-mode="home"><span class="t">Home collection</span><span class="s">A technician visits you · no extra cost</span></button>
         <button class="mode" data-mode="lab"><span class="t">Lab visit</span><span class="s">3 labs nearby do all your tests</span></button>
@@ -469,10 +514,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-in
         <div class="labs" id="labList"></div>
       </div>
       <div class="stack" id="timeBlock">
-        <div class="addr" id="addrCard"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></div><div class="col"><div class="t" id="whereT">Collect from · Home</div><div class="s" id="where">Flat 302, Palm Residency, Andheri W</div></div><button class="link" id="chgAddr">Change</button></div>
-        <h3>Preferred slot</h3>
-        <p class="sub" id="timeFor" hidden style="margin-top:0"></p>
-        <div class="note"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span><b>These are preferred slots.</b> We'll confirm the final slot once your prescription is approved.</span></div>
+        <h3>Pick a time</h3>
+        <p class="wline" id="whereLine"><span id="where">Selected address: Home · Flat 302, Palm Residency, Andheri W.</span> <button class="link" id="chgAddr">Change</button></p>
+        <p class="wline" id="timeFor" hidden></p>
         <div class="dates" id="dates"></div>
         <div class="part"><svg class="i" aria-hidden="true"><use href="#i-sunrise"/></svg>Morning</div>
         <div class="slots"><button class="slot" data-t="7–8 AM">7–8 AM</button><button class="slot sel" data-t="8–9 AM">8–9 AM</button><button class="slot" data-t="9–10 AM">9–10 AM</button></div>
@@ -480,56 +524,32 @@ canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-in
         <div class="slots"><button class="slot" data-t="12–1 PM">12–1 PM</button><button class="slot" data-t="2–3 PM">2–3 PM</button><button class="slot" data-t="4–5 PM">4–5 PM</button></div>
       </div>
       <div class="grow"></div>
-      <button class="cta" id="bookBtn">Book preferred slot</button>
+      <button class="cta" id="bookBtn">Proceed</button>
     </section>
 
-    <!-- 5 Approval -->
-    <section class="screen" data-step="Approval">
-      <div class="wait" id="wait"><div class="spin"></div><div class="t" style="font-size:16px">Finishing approval…</div><div class="s">Your preferred slot is saved. This usually takes under 5 minutes.</div></div>
+    <!-- 5 Approved: result, summary and bill on one screen -->
+    <section class="screen" data-step="Approved">
+      <div class="wait" id="wait"><div class="spin"></div><div class="t" style="font-size:16px">Verifying your prescription…</div><div class="s">Your preferred slot is saved. This usually takes under 5 minutes.</div></div>
       <div id="appr" hidden style="display:contents">
-        <div class="hero g pop"><div class="badge"><svg viewBox="0 0 26 26"><path d="M6 13.5l5 5 9-10"/></svg></div><div class="big" id="apprBig">All 3 tests approved</div><div class="s" style="color:var(--ink)">Approved in 4 minutes · checked test by test</div></div>
+        <div class="hero g pop"><div class="badge"><svg viewBox="0 0 26 26"><path d="M6 13.5l5 5 9-10"/></svg></div><div class="big">All items approved</div><div class="s" style="color:var(--ink)">Approved in 4 minutes · checked item by item</div></div>
         <div class="items" id="items"></div>
-        <details class="fold" id="fold">
-          <summary><span class="ic" id="foldIc"></span><span class="col"><span class="t" id="foldT">Home collection · Sun 18 Oct, 8–9 AM</span><span class="s">Slot confirmed · tap for details</span></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-          <div class="fold-body" id="foldBody"></div>
-        </details>
-        <div class="card rx"><div class="doc"><i></i><i style="width:70%"></i><i></i><i style="width:50%"></i></div><div class="col"><div class="t">Your prescription</div><div class="s" id="apprRx">Dr. A. Mehta · 10 Oct 2026</div></div><span class="link">View</span></div>
+        <div class="sum" id="sum"></div>
+        <div class="bill" id="bill"></div>
+        <div class="card rx"><div class="doc"><i></i><i style="width:70%"></i><i></i><i style="width:50%"></i></div><div class="col"><div class="t">Your prescription</div><div class="s">Dr. A. Mehta · 10 Oct 2026</div></div><button class="link" data-view>View</button></div>
         <div class="grow"></div>
-        <button class="cta" data-go="5">Review and pay</button>
+        <button class="cta" id="confirmBtn">Confirm details</button>
       </div>
     </section>
 
-    <!-- 6 Review and pay -->
-    <section class="screen" data-step="Pay">
-      <h2>Review and confirm</h2>
-      <p class="sub">Everything in one place before you pay.</p>
-      <div class="sum" id="sum"></div>
-      <div class="bill">
-        <div class="lbl" style="margin:0">Bill breakup</div>
-        <div id="billRows" style="display:contents"></div>
-        <hr>
-        <div class="kv g"><span>Lab package</span><b id="pBen">− ₹1,350</b></div>
-        <hr>
-        <div class="kv tot"><span>You pay</span><b id="pTot">₹0</b></div>
-      </div>
-      <div class="save" id="pSave">Your Lab package covers ₹1,350. ₹2,250 left after this order.</div>
-      <div class="grow"></div>
-      <button class="cta" data-go="6" id="payBtn">Confirm booking</button>
-    </section>
-
-    <!-- 7 Order details -->
-    <section class="screen" data-step="Order">
-      <h2>Order details</h2>
-      <p class="sub">Order LB-48213 · placed 16 Oct 2026, 10:42 AM</p>
-      <div class="okbar pop"><span class="okic"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><div class="col"><div class="t">Booking confirmed</div><div class="s" id="okSub">Fully covered by your Lab package</div></div></div>
-      <div class="card stat"><span class="spill" id="ordPill"></span><ul class="tl" id="tl"></ul></div>
-      <div class="note" id="prep" hidden><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span id="prepTxt"></span></div>
-      <div class="lbl">Booking details</div>
+    <!-- 6 Booking details -->
+    <section class="screen" data-step="Booking">
+      <h2>Booking details</h2>
+      <div class="card stat2"><span class="t">Status</span><span class="pill">Confirmed</span></div>
       <div class="sum" id="ordSum"></div>
-      <div class="lbl">Payment</div>
       <div class="bill" id="ordBill"></div>
-      <div class="acts"><button class="cta ghost sm" id="resch">Reschedule</button><button class="cta ghost sm" id="help">Get help</button></div>
-      <button class="cta" id="again">Back to home</button>
+      <div class="card rx"><div class="doc"><i></i><i style="width:70%"></i><i></i><i style="width:50%"></i></div><div class="col"><div class="t">Your prescription</div><div class="s">Dr. A. Mehta · 10 Oct 2026</div></div><button class="link" data-view>View</button></div>
+      <div class="grow"></div>
+      <button class="cta" id="again">Go to home</button>
     </section>
   </div>
 
@@ -568,31 +588,6 @@ canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-in
     </div>
   </div>
 
-  <!-- benefit details -->
-  <div class="sheet" id="sheetBen" aria-hidden="true">
-    <div class="top"><button class="back" data-close aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Lab package</h2></div>
-    <div class="body">
-      <div class="benhead">
-        <div class="s" style="color:var(--green);font-weight:600">Annual health benefit · from your employer</div>
-        <div class="big" id="bBal">₹3,600 <span>left of ₹5,000</span></div>
-        <div class="meter"><b id="bMeter" style="width:72%"></b></div>
-        <div class="s">Valid till 31 Mar 2027 · for you and up to 3 family members</div>
-      </div>
-      <div class="bill">
-        <div class="kv"><span>This order</span><b id="bOrder">₹1,350</b></div>
-        <div class="kv"><span>Covered by Lab package</span><b id="bCov">₹1,350</b></div>
-        <hr>
-        <div class="kv tot"><span>Left after this order</span><b id="bAfter">₹2,250</b></div>
-      </div>
-      <div class="lbl">Covers</div>
-      <ul class="list"><li>Routine blood and urine tests</li><li>Lipid, liver, kidney and thyroid profiles</li><li>HbA1c, vitamin D and B12</li><li>Home collection at no extra cost</li></ul>
-      <div class="lbl">Doesn't cover</div>
-      <ul class="list"><li>Scans and imaging</li><li>Genetic tests</li></ul>
-      <div class="grow" style="flex:1"></div>
-      <button class="cta ghost" data-close>Done</button>
-    </div>
-  </div>
-
   <!-- address -->
   <div class="sheet" id="sheetAddr" aria-hidden="true">
     <div class="top"><button class="back" data-close aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Select address</h2></div>
@@ -622,9 +617,9 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const I=(n,c='')=>`<svg class="i ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const inr=n=>'₹'+n.toLocaleString('en-IN');
-const screens=$$('.screen'), knob=$('#knob'), fill=$('#fill');
+const screens=$$('.screen');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let cur=0, timers=[], approved=false, mode='home', date='Sun 18', slot='8–9 AM';
+let cur=0, timers=[], mode='home', date='Sun 18', slot='8–9 AM';
 
 /* ---------- sound (synthesised, no files) ---------- */
 let ac=null, soundOn=true;
@@ -642,9 +637,9 @@ document.addEventListener('pointerdown',ctx,{once:true});
 
 /* ---------- data ---------- */
 const CAT={
-  cbc:{n:'Complete blood count',m:'Blood · no fasting',p:350,ic:'drop',k:'cbc hemogram'},
-  lft:{n:'Liver profile (LFT)',m:'Blood · no fasting',p:550,ic:'drop',k:'liver lft'},
   hba1c:{n:'HbA1c',m:'Blood · no fasting',p:450,ic:'drop',k:'sugar diabetes glucose'},
+  cbc:{n:'Complete blood count',m:'Blood · no fasting',p:350,ic:'drop',k:'cbc hemogram'},
+  lft:{n:'LFT',m:'Blood · no fasting',p:450,ic:'drop',k:'liver profile lft'},
   lipid:{n:'Lipid profile',m:'Blood · fast 10–12 hours',p:600,ic:'drop',k:'cholesterol'},
   kft:{n:'Kidney profile (KFT)',m:'Blood · no fasting',p:500,ic:'drop',k:'kidney creatinine renal'},
   thy:{n:'Thyroid profile (T3, T4, TSH)',m:'Blood · no fasting',p:450,ic:'drop',k:'thyroid tsh'},
@@ -654,146 +649,103 @@ const CAT={
   crp:{n:'C-reactive protein (CRP)',m:'Blood · no fasting',p:400,ic:'drop',k:'crp inflammation'},
   urine:{n:'Urine routine',m:'Urine · first morning sample',p:200,ic:'flask',k:'urine'}
 };
-const RX={
-  cnh:{doctor:'Dr. A. Mehta',reg:'MH-12345',date:'10 Oct 2026',read:'Divi Sharma',tests:['cbc','lft','hba1c'],unsure:null,member:0},
-  up:{doctor:'Dr. R. Kapoor',reg:'MH-48210',date:'12 Oct 2026',read:'Divya S.',tests:['cbc','hba1c','lipid'],unsure:'lipid',member:null}
-};
+const RX={doctor:'Dr. A. Mehta',date:'10 Oct 2026',tests:['hba1c','cbc','lft']};
 const MEMBERS=[{name:'Divi Sharma',rel:'Self',age:32,g:'Female'},{name:'Arjun Sharma',rel:'Spouse',age:35,g:'Male'},{name:'Meena Sharma',rel:'Mother',age:61,g:'Female'}];
-const BAL=3600, BEN_TOTAL=5000;
-let editing=false, members=MEMBERS.map(m=>({...m})), src='cnh', items=[], unsure=null, member=null, readName='';
-function startFrom(s){ src=s; const r=RX[s]; items=r.tests.slice(); unsure=r.unsure?{id:r.unsure,state:'pending'}:null; member=r.member; readName=r.read; approved=false; editing=false; renderReview(); }
-/* tests that will be booked: everything except an unsure test the patient removed */
-const active=()=>items.filter(id=>!(unsure&&unsure.id===id&&unsure.state==='removed'));
-const countWords=n=>n===1?'your test':n===2?'both tests':`all ${n} tests`;
-
-/* ---------- progress ---------- */
-function setProgress(i){
-  knob.textContent=screens[i].dataset.step;
-  const W=knob.parentElement.clientWidth, kw=knob.offsetWidth, n=screens.length;
-  const centre=W*(i+1)/n; let x=Math.round(centre-kw/2); x=Math.max(0,Math.min(W-kw,x));
-  knob.style.left=x+'px'; fill.style.width=Math.max(x+kw/2,20)+'px';
-  knob.classList.remove('bump'); void knob.offsetWidth; knob.classList.add('bump');
-}
+const BAL=3600;
+let members=MEMBERS.map(m=>({...m})), items=[], removed=[], member=0, readName='Divi Sharma';
+/* verification runs once the patient submits, and keeps going while they pick a slot */
+let verified=false, vStarted=false, vt=0;
+function startFresh(){ items=RX.tests.slice(); removed=[]; member=0; readName='Divi Sharma'; renderReview(); }
+const active=()=>items.slice();
 
 /* ---------- navigation ---------- */
-function updateBack(){ $('#back').hidden=cur===6||(cur===4&&approved); }
+function updateBack(){ $('#back').hidden=cur===5||(cur===4&&verified); }   // approved or booked: no way back
 function clearT(){ timers.forEach(clearTimeout); timers=[]; }
 function later(fn,ms){ timers.push(setTimeout(fn,reduce?Math.min(ms,150):ms)); }
 function go(i){
   clearT(); closeSheet();
   screens.forEach((s,k)=>{ s.classList.toggle('on',k===i); s.classList.toggle('past',k<i); });
-  cur=i; updateBack(); setProgress(i); screens[i].scrollTop=0;
+  cur=i; updateBack(); screens[i].scrollTop=0;
   enter[i]&&enter[i]();
 }
+function setBar(p){ $('#rf').style.width=p+'%'; const r=$('#rp'); r.textContent=p+'%'; r.style.left=`clamp(22px, ${p}%, calc(100% - 22px))`; $('#rbar').setAttribute('aria-valuenow',p); }
 const enter={
-  1(){ const c=$$('#checks .chk'), sw=$('#scanwrap'); c.forEach(x=>x.classList.remove('ok','wn'));
-       $$('#scanwrap .mark').forEach(m=>m.classList.remove('on')); sw.classList.remove('done');
-       c.forEach((x,k)=>later(()=>{ x.classList.add(x.dataset.r); play('tick');
+  1(){ const c=$$('#checks .chk'), sw=$('#scanwrap'), n=c.length;
+       c.forEach(x=>x.classList.remove('ok')); $$('#scanwrap .mark').forEach(m=>m.classList.remove('on')); sw.classList.remove('done'); setBar(0);
+       c.forEach((x,k)=>later(()=>{ x.classList.add('ok'); play('tick'); setBar(Math.round((k+1)/n*100));
          $$(`#scanwrap .mark[data-k="${k}"]`).forEach(m=>m.classList.add('on')); },900+k*750));
-       later(()=>{ sw.classList.add('done'); play('confirm'); },900+c.length*750);
-       later(()=>go(2),900+c.length*750+1100); },
-  3(){ const b=$('#banner'); b.classList.remove('run'); void b.offsetWidth; b.classList.add('run'); updateBook(); },
-  4(){ const a=active(), h=mode==='home';
-       $('#apprBig').textContent=`${a.length===1?'Your test':a.length===2?'Both tests':`All ${a.length} tests`} approved`;
-       $('#items').innerHTML='<div class="lbl" style="margin:0">Test-by-test approval</div>'+a.map(id=>`<div class="item">${esc(CAT[id].n)} <span class="pill">${I('check')}Approved</span></div>`).join('');
-       $('#foldIc').innerHTML=I(h?'home':'lab');
-       $('#foldT').textContent=`${h?'Home collection':'Lab visit'} · ${date} Oct, ${slot}`;
-       $('#foldBody').innerHTML=h
-         ?`<div><b>${esc(addrs[selAddr].tag)}</b>${esc(addrs[selAddr].line)}, ${esc(addrs[selAddr].pin)}</div><div>A technician comes at ${esc(slot)}. You'll get their name and number a day before.</div>`
-         :`<div><b>${esc(selLab.name)}</b>${esc(selLab.addr)}</div><div>Walk in any time in your ${esc(slot)} slot.</div>`;
-       $('#fold').open=false;
-       $('#apprRx').textContent=`${RX[src].doctor} · ${RX[src].date}`;
-       const items=$$('#items .item');
-       if(approved){ $('#wait').hidden=true; $('#appr').hidden=false; items.forEach(x=>x.classList.add('in')); return; }
-       $('#wait').hidden=false; $('#appr').hidden=true;
-       later(()=>{ approved=true; updateBack(); setProgress(cur); $('#wait').hidden=true; $('#appr').hidden=false; play('success');
-         items.forEach((x,k)=>later(()=>{x.classList.add('in');play('tick');},400+k*220)); },2200); },
-  5(){ const b=bill();
-       $('#sum').innerHTML=summary();
-       $('#billRows').innerHTML=billRows(b);
-       $('#pBen').textContent='− '+inr(b.cov); $('#pTot').textContent=inr(b.pay);
-       $('#pSave').textContent=`Your Lab package covers ${inr(b.cov)}. ${inr(BAL-b.cov)} left after this order.`;
-       $('#payBtn').textContent=b.pay?`Pay ${inr(b.pay)} and confirm`:'Confirm booking'; },
-  6(){ const b=bill(), h=b.h, when=`${date} Oct, ${slot}`;
-       $('#okSub').textContent=b.pay?`Payment of ${inr(b.pay)} successful`:'Fully covered by your Lab package';
-       $('#ordPill').innerHTML=`<span class="pdot"></span>${h?'Sample pickup pending':'Lab visit pending'}`;
-       const st=h?[['done','Booking confirmed','16 Oct, 10:42 AM'],['now','Sample pickup',`${when} · technician details a day before`],['next','Sample reaches the lab',''],['next','Reports ready','Within 24 hours of pickup']]
-                 :[['done','Booking confirmed','16 Oct, 10:42 AM'],['now',`Visit ${selLab.name}`,when],['next','Reports ready','Within 24 hours of your visit']];
-       $('#tl').innerHTML=st.map(([c,t,x])=>`<li class="${c}"><span class="dotx">${c==='done'?I('check'):''}</span><div class="col"><div class="t">${esc(t)}</div>${x?`<div class="s">${esc(x)}</div>`:''}</div></li>`).join('');
-       const hrs=id=>{ const m=CAT[id].m.match(/fast (\d+)–?(\d*) hours/); return m?+m[1]:0; };
-       const fast=b.a.filter(hrs).sort((x,y)=>hrs(y)-hrs(x));
-       $('#prep').hidden=!fast.length;
-       if(fast.length) $('#prepTxt').innerHTML=`<b>Before your ${h?'pickup':'visit'}</b> Don't eat for ${CAT[fast[0]].m.match(/fast (.+ hours)/)[1]} before your slot, for your ${fast.map(id=>esc(CAT[id].n)).join(' and ')}. Water is fine.`;
-       $('#ordSum').innerHTML=summary();
-       $('#ordBill').innerHTML=billRows(b)+`<hr><div class="kv g"><span>Lab package</span><b>− ${inr(b.cov)}</b></div><hr>`+
-         `<div class="kv tot"><span>Amount paid</span><b>${inr(b.pay)}</b></div><div class="kv"><span>Paid with</span><b>${b.pay&&b.cov?'Lab package and UPI':b.pay?'UPI':'Lab package'}</b></div>`;
-       later(()=>confetti(),350); }
+       later(()=>{ sw.classList.add('done'); play('confirm'); },900+n*750);
+       later(()=>go(2),900+n*750+1100); },
+  3(){ startVerify(); updateBook(); },
+  4(){ renderApproved();
+       if(verified) showApproved(); else { $('#wait').hidden=false; $('#appr').hidden=true; } },
+  5(){ $('#ordSum').innerHTML=summary(); $('#ordBill').innerHTML=billHTML(bill()); later(()=>confetti(),350); }
 };
-/* what the patient booked, shown before paying and again on the order */
+
+/* ---------- verification banner ---------- */
+function setBanner(){
+  $('#vwrap').classList.toggle('ok',verified);
+  $('#vIc').innerHTML=I(verified?'check':'rx');
+  $('#vT').textContent=verified?'Prescription verified':'Verifying your prescription';
+  $('#vS').textContent=verified?"You're all set to book your tests.":'Usually takes 5 mins, you can continue booking in the meantime.';
+}
+function startVerify(){
+  if(vStarted) return; vStarted=true;
+  const w=$('#vwrap'), ms=reduce?1500:9000;
+  w.style.setProperty('--vdur',ms+'ms'); w.classList.remove('run','ok'); void w.offsetWidth; w.classList.add('run');
+  vt=setTimeout(()=>{ verified=true; setBanner(); updateBack(); play('confirm');
+    if(cur===3) toast('Prescription verified');
+    if(cur===4) showApproved(); },ms);
+}
+
+/* ---------- approved: result, summary and bill together ---------- */
 function bill(){ const h=mode==='home', a=active(), pr=id=>h?CAT[id].p:priceAt(id,selLab), total=a.reduce((s,id)=>s+pr(id),0), cov=Math.min(total,BAL);
   return {h,a,pr,total,cov,pay:total-cov}; }
-function billRows(b){ return b.a.map(id=>`<div class="kv"><span>${esc(CAT[id].n)}</span><b>${inr(b.pr(id))}</b></div>`).join('')+
-  `<div class="kv"><span>${b.h?'Home collection':'Lab visit fee'}</span><b>₹0</b></div>`; }
-function summary(){ const h=mode==='home', a=active(), m=members[member], r=RX[src];
+function billHTML(b){ return '<div class="lbl" style="margin:0">Bill breakup</div>'+
+  b.a.map(id=>`<div class="kv"><span>${esc(CAT[id].n)}</span><b>${inr(b.pr(id))}</b></div>`).join('')+
+  `<hr><div class="kv g"><span>Lab package</span><b>− ${inr(b.cov)}</b></div><hr><div class="kv tot"><span>You pay</span><b>${inr(b.pay)}</b></div>`; }
+function summary(){ const h=mode==='home', a=active(), m=members[member];
   const row=(ic,k,t,x)=>`<div class="r"><div class="ic">${I(ic)}</div><div class="col"><span class="k">${k}</span><div class="t">${t}</div>${x?`<div class="s">${x}</div>`:''}</div></div>`;
   return row('user','Patient',`${esc(m.name)} · ${esc(m.rel)}`,`${m.age} · ${esc(m.g)}`)+
     row('drop','Tests',`${a.length} test${a.length>1?'s':''} · all approved`,a.map(id=>esc(CAT[id].n)).join(', '))+
-    row(h?'home':'lab','Collection',h?'Home collection':`Lab visit · ${esc(selLab.name)}`,`${date} Oct · ${slot}`)+
-    row('pin','Address',h?esc(addrs[selAddr].tag):'Lab address',h?`${esc(addrs[selAddr].line)}, ${esc(addrs[selAddr].pin)}`:esc(selLab.addr))+
-    row('rx','Prescription',`${esc(r.doctor)} · ${esc(r.date)}`,src==='cnh'?'From your CNH consultation':'Uploaded by you'); }
-$$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+    row(h?'home':'lab','Collection mode',h?'Home collection':`Lab visit · ${esc(selLab.name)}`,`${date} Oct · ${slot}`)+
+    row('pin','Address',h?esc(addrs[selAddr].tag):'Lab address',h?`${esc(addrs[selAddr].line)}, ${esc(addrs[selAddr].pin)}`:esc(selLab.addr)); }
+function renderApproved(){ const b=bill();
+  $('#items').innerHTML='<div class="lbl" style="margin:0">Item wise approval</div>'+active().map(id=>`<div class="item">${esc(CAT[id].n)} <span class="pill">${I('check')}Approved</span></div>`).join('');
+  $('#sum').innerHTML=summary(); $('#bill').innerHTML=billHTML(b);
+  $('#confirmBtn').textContent=b.pay?`Pay ${inr(b.pay)} and confirm`:'Confirm details'; }
+function showApproved(){ $('#wait').hidden=true; $('#appr').hidden=false; play('success');
+  $$('#items .item').forEach((x,k)=>later(()=>{ x.classList.add('in'); play('tick'); },400+k*220)); }
+$('#confirmBtn').addEventListener('click',()=>go(5));
+$$('[data-view]').forEach(b=>b.addEventListener('click',()=>toast('Prototype: opens the prescription')));
 
 /* ---------- upload ---------- */
-$('#useCnh').addEventListener('click',()=>{ startFrom('cnh'); go(2); });
-$$('[data-up]').forEach(b=>b.addEventListener('click',()=>{ startFrom('up'); if(b.dataset.up==='records') toast('Picked your latest prescription from Health records'); go(1); }));
+$('#useCnh').addEventListener('click',()=>{ startFresh(); go(2); });
+$('#viewRx').addEventListener('click',()=>toast('Prototype: opens the prescription'));
+$$('[data-up]').forEach(b=>b.addEventListener('click',()=>{ startFresh(); if(b.dataset.up==='records') toast('Picked your latest prescription from Health records'); go(1); }));
 
-/* ---------- review ---------- */
+/* ---------- review: remove a test, add it back ---------- */
 function renderReview(){
-  const r=RX[src];
-  if(member==null){
-    $('#patientBox').innerHTML=`<p class="warnline">${I('alert')}This name doesn't match anyone on your account.</p>
-      <div class="card warn unsure" id="whoCard"><div class="row"><span class="ic">${I('user')}</span><div class="col"><div class="t">${esc(readName)}</div><div class="s">Name on the prescription</div></div></div>
-      <div class="choice c3"><button class="opt-rm" data-who="edit">Edit name</button><button class="opt-rm" data-who="add">Add new</button><button class="opt-add" data-who="pick">Select member</button></div></div>`;
-  } else {
-    const m=members[member], same=readName.toLowerCase()===m.name.toLowerCase();
-    const sub=src==='cnh'?`From your CNH consultation · ${r.doctor}`:same?`${r.doctor} · Reg. ${r.reg} verified`:`Prescription says “${readName}” · matched by you`;
-    $('#patientBox').innerHTML=`<div class="card who"><span class="ic">${I('user')}</span><div class="col"><div class="t">${esc(m.name)} · ${esc(m.rel)}</div><div class="s">${esc(sub)}</div></div><button class="link" data-who="pick">Change</button></div>`;
-  }
-  $('#testList').innerHTML=items.map(id=>{
-    const t=CAT[id];
-    if(unsure&&unsure.id===id&&unsure.state==='pending')
-      return `<p class="warnline">${I('alert')}We're unsure this is on your Rx. Add or remove it.</p>
-        <div class="card warn unsure" id="unsureCard"><div class="row"><span class="ic">${I(t.ic)}</span><div class="col"><div class="t">${esc(t.n)}</div><div class="s">${esc(t.m)}</div></div></div>
-        <div class="choice"><button class="opt-rm" data-un="removed">Remove</button><button class="opt-add" data-un="added">Add test</button></div></div>`;
-    if(unsure&&unsure.id===id&&unsure.state==='removed')
-      return `<div class="card removed"><span class="ic">${I(t.ic)}</span><div class="col"><div class="t">${esc(t.n)}</div><div class="s">Removed · it won't be booked</div></div><button class="link" data-un="pending">Undo</button></div>`;
-    return `<div class="card"><span class="ic">${I(t.ic)}</span><div class="col"><div class="t">${esc(t.n)}</div><div class="s">${esc(t.m)}</div></div>
-      ${editing?`<button class="ib rm" data-rm="${id}" aria-label="Remove ${esc(t.n)}">${I('trash')}</button>`:''}</div>`;
-  }).join('');
-  const n=active().length, total=active().reduce((s,id)=>s+CAT[id].p,0);
-  $('#editTests').textContent=editing?'Done':'Edit'; $('#editTests').setAttribute('aria-pressed',editing);
-  $('#benTxt').textContent=total<=BAL?`Applied · covers ${countWords(n)}`:`Applied · covers ${inr(BAL)}, you pay the rest`;
+  const m=members[member];
+  $('#patientBox').innerHTML=`<div class="card who"><span class="ic">${I('user')}</span><div class="col"><div class="t">${esc(m.name)} · ${esc(m.rel)}</div></div><button class="link" data-who="pick">Change</button></div>`;
+  $('#testList').innerHTML=items.map(id=>{ const t=CAT[id];
+    return `<div class="card tf"><span class="ic">${I(t.ic)}</span><div class="col"><div class="t">${esc(t.n)}</div><div class="s">${esc(t.m)}</div></div><button class="ib x" data-rm="${id}" aria-label="Remove ${esc(t.n)}">${I('x')}</button></div>`; }).join('');
+  $('#removedBox').hidden=!removed.length;
+  $('#removedList').innerHTML=removed.map(id=>{ const t=CAT[id];
+    return `<div class="card gone"><span class="ic">${I(t.ic)}</span><div class="col"><div class="t">${esc(t.n)}</div><div class="s">${esc(t.m)}</div></div><button class="ib plus" data-back="${id}" aria-label="Add ${esc(t.n)} back">${I('plus')}</button></div>`; }).join('');
 }
 $('#rev').addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return;
-  if(b.dataset.un){ unsure.state=b.dataset.un; renderReview(); if(b.dataset.un!=='pending') toast(`${CAT[unsure.id].n} ${b.dataset.un}`); }
-  else if(b.dataset.rm){ removeTest(b.dataset.rm); }
-  else if(b.id==='editTests'){ editing=!editing; renderReview(); }
-  else if(b.dataset.who){ openWho(b.dataset.who); }
+  if(b.dataset.rm) removeTest(b.dataset.rm);
+  else if(b.dataset.back) addBack(b.dataset.back);
+  else if(b.dataset.who) openWho(b.dataset.who);
 });
 function removeTest(id){
-  if(active().length<=1){ play('error'); toast('Keep at least one test'); return; }
-  items=items.filter(x=>x!==id); if(unsure&&unsure.id===id) unsure=null;
-  renderReview(); toast(`${CAT[id].n} removed`);
+  if(items.length<=1){ play('error'); toast('Keep at least one test'); return; }
+  items=items.filter(x=>x!==id); removed.push(id); renderReview(); toast(`${CAT[id].n} removed`);
 }
-function nudge(el,msg){ play('error'); const b=$('#proceed'); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
-  if(el){ el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); el.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'}); } toast(msg); }
-$('#proceed').addEventListener('click',()=>{
-  if(member==null) return nudge($('#whoCard'),'Match the patient first');
-  if(unsure&&unsure.state==='pending') return nudge($('#unsureCard'),`Add or remove ${CAT[unsure.id].n} first`);
-  if(editing){ editing=false; renderReview(); }
-  go(3);
-});
+function addBack(id){ removed=removed.filter(x=>x!==id); items.push(id); renderReview(); toast(`${CAT[id].n} added back`); }
+$('#proceed').addEventListener('click',()=>go(3));
 
 /* ---------- sheets ---------- */
 function openSheet(id){ const s=$('#'+id); s.classList.add('open'); s.setAttribute('aria-hidden','false'); s.querySelector('.body').scrollTop=0; }
@@ -811,16 +763,14 @@ function openWho(kind){
   $('#memForm').hidden=kind!=='add'; $('#memAdd').hidden=kind==='add';
   if(kind==='add'){ resetMemForm(); }
   renderMembers(); openSheet('sheetWho');
-  setTimeout(()=>{ if(kind==='edit'){ const n=$('#rxName'); n.focus(); n.select(); } if(kind==='add'){ $('#memForm').scrollIntoView({block:'start'}); $('#mName').focus(); } },420);
 }
-function resetMemForm(){ $('#mName').value=member==null?readName:''; $('#mAge').value=''; mRel=''; mGen=''; $$('#mRel button,#mGen button').forEach(x=>x.classList.remove('sel')); $$('#memForm input').forEach(x=>x.classList.remove('err')); }
+function resetMemForm(){ $('#mName').value=''; $('#mAge').value=''; mRel=''; mGen=''; $$('#mRel button,#mGen button').forEach(x=>x.classList.remove('sel')); $$('#memForm input').forEach(x=>x.classList.remove('err')); }
 $('#saveName').addEventListener('click',()=>{
   const v=$('#rxName').value.trim().replace(/\s+/g,' ');
   if(!v){ $('#rxName').classList.add('err'); play('error'); return; }
   $('#rxName').classList.remove('err'); readName=v;
   const hit=members.findIndex(m=>m.name.toLowerCase()===v.toLowerCase());
   if(hit>=0){ member=hit; renderReview(); closeSheet('sheetWho'); toast(`Matched to ${members[hit].name}`); return; }
-  renderReview();
   $('#nameMsg').textContent=`No one named “${v}” on your account. Select a member below, or add them.`; $('#nameMsg').hidden=false;
 });
 $('#memAdd').addEventListener('click',()=>{ resetMemForm(); $('#memAdd').hidden=true; $('#memForm').hidden=false; setTimeout(()=>$('#mName').focus(),50); });
@@ -857,18 +807,11 @@ $('#tList').addEventListener('click',e=>{ const b=e.target.closest('.pick'); if(
   tPick.has(id)?tPick.delete(id):tPick.add(id); renderPicks(); });
 $('#tDo').addEventListener('click',()=>{
   const ids=[...tPick]; if(!ids.length) return;
-  items.push(...ids); toast(ids.length>1?`${ids.length} tests added`:`${CAT[ids[0]].n} added`);
+  items.push(...ids); removed=removed.filter(x=>!ids.includes(x));
+  toast(ids.length>1?`${ids.length} tests added`:`${CAT[ids[0]].n} added`);
   renderReview(); closeSheet('sheetTests');
 });
 $('#addTest').addEventListener('click',()=>openTests());
-
-/* benefit details */
-$('#benMore').addEventListener('click',()=>{
-  const total=active().reduce((s,id)=>s+CAT[id].p,0), cov=Math.min(total,BAL);
-  $('#bBal').innerHTML=`${inr(BAL)} <span>left of ${inr(BEN_TOTAL)}</span>`; $('#bMeter').style.width=(BAL/BEN_TOTAL*100)+'%';
-  $('#bOrder').textContent=inr(total); $('#bCov').textContent=inr(cov); $('#bAfter').textContent=inr(BAL-cov);
-  openSheet('sheetBen');
-});
 
 /* ---------- slot ---------- */
 $$('#modes .mode').forEach(m=>m.addEventListener('click',()=>{ mode=m.dataset.mode;
@@ -878,10 +821,7 @@ const addrs=[
   {tag:'Work',line:'5th floor, Tower B, Bandra Kurla Complex',pin:'Mumbai 400051'},
   {tag:'Parents',line:'12, Shanti Kunj, Borivali W',pin:'Mumbai 400092'}];
 let selAddr=0, pickAddr=0, newTag='Home';
-function showWhere(){
-  $('#whereT').textContent=`Collect from · ${addrs[selAddr].tag}`;
-  $('#where').textContent=addrs[selAddr].line;
-}
+function showWhere(){ $('#where').textContent=`Selected address: ${addrs[selAddr].tag} · ${addrs[selAddr].line}.`; }
 function renderAddrs(){
   $('#addrList').innerHTML=addrs.map((a,i)=>`<button class="opt${i===pickAddr?' sel':''}" data-i="${i}"><span class="radio"></span><span class="col"><span class="t">${esc(a.tag)}${i===selAddr?'<span class="tag">Current</span>':''}</span><span class="s">${esc(a.line)}, ${esc(a.pin)}</span></span></button>`).join('');
 }
@@ -935,9 +875,9 @@ function applySlots(full){
 }
 function updateBook(){
   const h=mode==='home', tb=$('#timeBlock'), show=h||!!selLab;
-  $('#labBlock').hidden=h; $('#addrCard').hidden=!h;
+  $('#labBlock').hidden=h; $('#whereLine').hidden=!h;
   if(show&&tb.hidden){ tb.hidden=false; tb.classList.remove('reveal'); void tb.offsetWidth; tb.classList.add('reveal'); } else tb.hidden=!show;
-  $('#timeFor').hidden=h; if(!h&&selLab) $('#timeFor').textContent=`Open slots at ${selLab.name}`;
+  $('#timeFor').hidden=h||!selLab; if(!h&&selLab) $('#timeFor').textContent=`Open slots at ${selLab.name}`;
   applySlots(h?'4–5 PM':selLab?selLab.full:null);
   if(h) showWhere(); else renderLabs();
 }
@@ -947,16 +887,15 @@ $('#bookBtn').addEventListener('click',e=>{
   toast(`Preferred slot saved: ${date} Oct, ${slot}`); go(4); });
 
 /* ---------- restart, back, sound ---------- */
-function reset(){ approved=false; closeSheet(); selLab=null; mode='home'; selAddr=0; members=MEMBERS.map(m=>({...m}));
-  $$('#modes .mode').forEach(x=>x.classList.toggle('sel',x.dataset.mode==='home')); updateBook(); startFrom('cnh'); stopConfetti(); go(0); }
+function reset(){ clearTimeout(vt); verified=false; vStarted=false; $('#vwrap').classList.remove('run','ok'); setBanner();
+  closeSheet(); selLab=null; mode='home'; selAddr=0; members=MEMBERS.map(m=>({...m}));
+  $$('#modes .mode').forEach(x=>x.classList.toggle('sel',x.dataset.mode==='home')); updateBook(); startFresh(); stopConfetti(); go(0); }
 $('#again').addEventListener('click',reset);
-$('#resch').addEventListener('click',()=>toast('Prototype: opens the slot picker'));
-$('#help').addEventListener('click',()=>toast('Prototype: opens a chat with support'));
 $('#restart').addEventListener('click',reset);
 $('#back').addEventListener('click',()=>{
   if($$('.sheet.open').length){ closeSheet(); return; }
   if(cur===0){ toast('Prototype: would return to Prescribed Services'); return; }
-  if(cur===6||(cur===4&&approved)) return;   // approved or paid: the booking is locked
+  if(cur===5||(cur===4&&verified)) return;   // approved or booked: the booking is locked
   go(cur===2?0:cur-1); });   // going back from Review skips the automatic Reading step
 $('#snd').addEventListener('click',e=>{ soundOn=!soundOn; const b=e.currentTarget; b.setAttribute('aria-pressed',soundOn);
   b.innerHTML=`${I(soundOn?'sound':'mute')}<span class="tx">Sound ${soundOn?'on':'off'}</span>`; });
@@ -979,10 +918,7 @@ function frame(t){ const W=cv.clientWidth,H=cv.clientHeight; cx.clearRect(0,0,W,
   if(parts.length) raf=requestAnimationFrame(frame); else cx.clearRect(0,0,W,H); }
 function stopConfetti(){ cancelAnimationFrame(raf); parts=[]; cx.clearRect(0,0,cv.width,cv.height); }
 
-startFrom('cnh'); updateBook();
-addEventListener('resize',()=>setProgress(cur));
-document.fonts?.ready.then(()=>setProgress(cur));
-setProgress(0);
+startFresh(); updateBook(); setBanner(); updateBack();
 })();
 </script>
 </body></html>
