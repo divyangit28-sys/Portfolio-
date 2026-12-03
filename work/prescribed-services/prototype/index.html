@@ -413,6 +413,25 @@ canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .bsheet .btns{display:flex;gap:12px;width:100%;margin-top:22px}
 .bsheet .btns .cta{border-radius:999px;padding:14px 8px}
 
+/* Upload, as designed after testing: title beside the back arrow, How it works folds away, times in brackets.
+   Checklist moves into the sheet that opens before a new upload. */
+.toptitle{position:absolute;left:54px;top:27px;height:36px;display:flex;align-items:center;font-size:21px;font-weight:700;letter-spacing:-.01em;z-index:6;opacity:0;pointer-events:none;transition:opacity .2s}
+.phone.up .toptitle{opacity:1}
+.phone.up .back{background:transparent}
+.screen[data-step="Upload"]>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.howh{display:flex;align-items:center;justify-content:space-between;width:100%;padding:2px 0;color:var(--muted)}
+.howh .lbl{margin:0}
+.howh svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.how.closed .howh svg{transform:rotate(-90deg)}
+.how.closed ol{display:none}
+.how .t .tt{font-weight:400;font-size:12.5px}
+.bsheet .card2>h2{font-size:21px;margin:0 0 18px}
+.bsheet .vchk{align-self:stretch;text-align:left}
+.found.b .from{font-weight:400}
+.screen[data-step="Upload"] .how li{padding-bottom:20px}
+.screen[data-step="Upload"] .how .t{font-size:14px}
+.screen[data-step="Upload"] .how .s{font-size:13px}
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -458,6 +477,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-in
 <p class="paths">Two ways in: use the prescription we found, or upload one to watch the AI read it.</p>
 
 <div class="phone" id="phone">
+  <div class="toptitle" aria-hidden="true">Upload your prescription</div>
   <button class="back" id="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
 
   <div class="screens">
@@ -476,21 +496,14 @@ canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-in
         <button class="tile" data-up="files"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg></span>Files</button>
         <button class="tile" data-up="records"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-records"/></svg></span>Records</button>
       </div>
-      <div class="how">
-        <div class="lbl">How it works</div>
-        <ol>
-          <li><span class="n">1</span><div class="col"><div class="t">Upload</div><div class="s">From one of the listed sources</div></div><span class="tm">Now</span></li>
-          <li><span class="n">2</span><div class="col"><div class="t">Reading</div><div class="s">AI picks out your tests and checks the details</div></div><span class="tm">5–10 sec</span></li>
-          <li><span class="n">3</span><div class="col"><div class="t">Verification</div><div class="s">We apply benefit, you book slot in meantime</div></div><span class="tm">Usually 5 min</span></li>
-          <li><span class="n">4</span><div class="col"><div class="t">Get tested</div><div class="s">At home, or at a lab near you.</div></div><span class="tm">Your slot</span></li>
+      <div class="how" id="how">
+        <button class="howh" id="howT" aria-expanded="true" aria-controls="howList"><span class="lbl">How it works</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <ol id="howList">
+          <li><span class="n">1</span><div class="col"><div class="t">Upload</div><div class="s">From one of the listed sources</div></div></li>
+          <li><span class="n">2</span><div class="col"><div class="t">Reading <span class="tt">(5-10 secs)</span></div><div class="s">AI lists your tests and checks the details</div></div></li>
+          <li><span class="n">3</span><div class="col"><div class="t">Verification <span class="tt">(5 mins)</span></div><div class="s">We apply benefit, you book slot in meantime</div></div></li>
+          <li><span class="n">4</span><div class="col"><div class="t">Get tested</div><div class="s">At home, or at a lab near you.</div></div></li>
         </ol>
-      </div>
-      <div class="vchk">
-        <div class="t">A valid prescription shows</div>
-        <div class="vrow">
-          <div class="vthumb" aria-hidden="true"><i style="left:7px;top:9px;width:28px;height:4px;background:#9aa3b2"></i><i style="left:7px;top:16px;width:20px;height:3px;background:#d5d9e0"></i><i style="left:7px;top:24px;width:48px;height:1px;background:var(--line)"></i><i style="left:7px;top:31px;width:24px;height:3px;background:#9aa3b2"></i><span class="rx">Rx</span><i style="left:20px;top:43px;width:20px;height:3px;background:#c9ced8"></i><i style="left:20px;top:50px;width:16px;height:3px;background:#c9ced8"></i><i style="left:20px;top:57px;width:18px;height:3px;background:#c9ced8"></i><svg style="position:absolute;left:7px;top:70px" width="24" height="9" viewBox="0 0 24 9" fill="none"><path d="M1 7c3-6 5-6 6-1s3 2 5-2 4-2 5 1 4 1 6-2" stroke="#9aa3b2" stroke-width="1.2" stroke-linecap="round"/></svg><i style="left:7px;top:82px;width:16px;height:3px;background:#d5d9e0"></i><b style="top:6px">1</b><b style="top:26px">2</b><b style="top:45px">3</b><b style="top:72px">4</b></div>
-          <ol class="vrules"><li><em>1</em>Doctor’s name, reg. no.</li><li><em>2</em>Patient’s name</li><li><em>3</em>Tests prescribed</li><li><em>4</em>Signed, dated in the last 30 days</li></ol>
-        </div>
       </div>
     </section>
 
@@ -652,6 +665,22 @@ canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-in
       <div class="btns"><button class="cta ghost" data-bsclose>Choose another</button><button class="cta" id="bsYes">Yes, use it</button></div>
     </div>
   </div>
+  <!-- before a new upload: what a valid prescription shows, then one tap to confirm -->
+  <div class="bsheet" id="bsValid" aria-hidden="true">
+    <div class="dimx" data-bsclose></div>
+    <div class="card2" role="dialog" aria-modal="true" aria-labelledby="bsValidT">
+      <div class="hdl"></div>
+      <h2 id="bsValidT">Make sure prescription is valid</h2>
+        <div class="vchk">
+          <div class="t">A valid prescription shows</div>
+          <div class="vrow">
+            <div class="vthumb" aria-hidden="true"><i style="left:7px;top:9px;width:28px;height:4px;background:#9aa3b2"></i><i style="left:7px;top:16px;width:20px;height:3px;background:#d5d9e0"></i><i style="left:7px;top:24px;width:48px;height:1px;background:var(--line)"></i><i style="left:7px;top:31px;width:24px;height:3px;background:#9aa3b2"></i><span class="rx">Rx</span><i style="left:20px;top:43px;width:20px;height:3px;background:#c9ced8"></i><i style="left:20px;top:50px;width:16px;height:3px;background:#c9ced8"></i><i style="left:20px;top:57px;width:18px;height:3px;background:#c9ced8"></i><svg style="position:absolute;left:7px;top:70px" width="24" height="9" viewBox="0 0 24 9" fill="none"><path d="M1 7c3-6 5-6 6-1s3 2 5-2 4-2 5 1 4 1 6-2" stroke="#9aa3b2" stroke-width="1.2" stroke-linecap="round"/></svg><i style="left:7px;top:82px;width:16px;height:3px;background:#d5d9e0"></i><b style="top:6px">1</b><b style="top:26px">2</b><b style="top:45px">3</b><b style="top:72px">4</b></div>
+            <ol class="vrules"><li><em>1</em>Doctor’s name, reg. no.</li><li><em>2</em>Patient’s name</li><li><em>3</em>Tests prescribed</li><li><em>4</em>Signed, dated in the last 30 days</li></ol>
+          </div>
+        </div>
+      <div class="btns"><button class="cta ghost" data-bsclose>Choose another</button><button class="cta" id="bsValidYes">Yes, use it</button></div>
+    </div>
+  </div>
   <canvas id="confetti"></canvas>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
@@ -710,7 +739,7 @@ function later(fn,ms){ timers.push(setTimeout(fn,reduce?Math.min(ms,150):ms)); }
 function go(i){
   clearT(); closeSheet(); closeBS();
   screens.forEach((s,k)=>{ s.classList.toggle('on',k===i); s.classList.toggle('past',k<i); });
-  cur=i; updateBack(); screens[i].scrollTop=0;
+  cur=i; updateBack(); screens[i].scrollTop=0; $('#phone').classList.toggle('up',i===0);
   enter[i]&&enter[i]();
 }
 function setBar(p){ $('#rf').style.width=p+'%'; const r=$('#rp'); r.textContent=p+'%'; r.style.left=`clamp(22px, ${p}%, calc(100% - 22px))`; $('#rbar').setAttribute('aria-valuenow',p); }
@@ -767,13 +796,14 @@ $$('[data-view]').forEach(b=>b.addEventListener('click',()=>toast('Prototype: op
 /* ---------- upload ---------- */
 /* confirm before reading */
 let pend=null;
-function askUse(fn){ pend=fn; const b=$('#bsUse'); b.classList.add('open'); b.setAttribute('aria-hidden','false'); setTimeout(()=>$('#bsYes').focus(),250); }
-function closeBS(){ const b=$('#bsUse'); b.classList.remove('open'); b.setAttribute('aria-hidden','true'); }
-$$('#bsUse [data-bsclose]').forEach(x=>x.addEventListener('click',()=>{ pend=null; closeBS(); }));
-$('#bsYes').addEventListener('click',()=>{ const f=pend; pend=null; closeBS(); if(f) f(); });
+function askUse(fn,id='bsUse'){ pend=fn; const b=$('#'+id); b.classList.add('open'); b.setAttribute('aria-hidden','false'); setTimeout(()=>b.querySelector('.cta:not(.ghost)').focus(),250); }
+function closeBS(){ $$('.bsheet').forEach(b=>{ b.classList.remove('open'); b.setAttribute('aria-hidden','true'); }); }
+$$('.bsheet [data-bsclose]').forEach(x=>x.addEventListener('click',()=>{ pend=null; closeBS(); }));
+$$('.bsheet .cta:not(.ghost)').forEach(x=>x.addEventListener('click',()=>{ const f=pend; pend=null; closeBS(); if(f) f(); }));
+$('#howT').addEventListener('click',e=>{ const c=$('#how').classList.toggle('closed'); e.currentTarget.setAttribute('aria-expanded',!c); });
 $('#useCnh').addEventListener('click',()=>askUse(()=>{ startFresh(); go(2); }));
 $('#viewRx').addEventListener('click',()=>toast('Prototype: opens the prescription'));
-$$('[data-up]').forEach(b=>b.addEventListener('click',()=>askUse(()=>{ startFresh(); if(b.dataset.up==='records') toast('Picked your latest prescription from Health records'); go(1); })));
+$$('[data-up]').forEach(b=>b.addEventListener('click',()=>askUse(()=>{ startFresh(); if(b.dataset.up==='records') toast('Picked your latest prescription from Health records'); go(1); },'bsValid')));
 
 /* ---------- review: remove a test, add it back ---------- */
 function renderReview(){
@@ -944,7 +974,7 @@ function reset(){ clearTimeout(vt); verified=false; vStarted=false; $('#vwrap').
 $('#again').addEventListener('click',reset);
 $('#restart').addEventListener('click',reset);
 $('#back').addEventListener('click',()=>{
-  if($('#bsUse').classList.contains('open')){ pend=null; closeBS(); return; }
+  if($$('.bsheet.open').length){ pend=null; closeBS(); return; }
   if($$('.sheet.open').length){ closeSheet(); return; }
   if(cur===0){ toast('Prototype: would return to Prescribed Services'); return; }
   if(cur===5||(cur===4&&verified)) return;   // approved or booked: the booking is locked
@@ -970,7 +1000,7 @@ function frame(t){ const W=cv.clientWidth,H=cv.clientHeight; cx.clearRect(0,0,W,
   if(parts.length) raf=requestAnimationFrame(frame); else cx.clearRect(0,0,W,H); }
 function stopConfetti(){ cancelAnimationFrame(raf); parts=[]; cx.clearRect(0,0,cv.width,cv.height); }
 
-startFresh(); updateBook(); setBanner(); updateBack();
+startFresh(); updateBook(); setBanner(); updateBack(); $('#phone').classList.add('up');
 })();
 </script>
 </body></html>
