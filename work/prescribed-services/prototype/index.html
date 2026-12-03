@@ -386,6 +386,33 @@ canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .wline .link{font-size:12.5px;text-decoration:underline}
 .card.stat2{justify-content:space-between;padding:12px 14px}
 
+/* after usability testing: each step's time, what a valid prescription shows, and a confirm before reading */
+.how li .tm{flex:none;font-size:12px;font-weight:600;color:#2961d9;padding-top:1px}
+.vchk{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.vchk>.t{font-size:13px}
+.vrow{display:flex;gap:12px;align-items:center}
+.vthumb{position:relative;flex:none;width:62px;height:90px;border:1px solid var(--line);border-radius:6px;background:#fff;overflow:hidden}
+.vthumb i{position:absolute;display:block;border-radius:2px}
+.vthumb b{position:absolute;right:4px;width:13px;height:13px;border-radius:50%;background:#e8eeff;box-shadow:inset 0 0 0 1px #2961d9;color:#2961d9;font-size:8px;font-weight:700;line-height:13px;text-align:center}
+.vthumb .rx{position:absolute;left:7px;top:40px;font-size:9px;font-weight:700;color:#c4c9d3}
+.vrules{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;min-width:0}
+.vrules li{display:flex;align-items:center;gap:8px;font-size:13px;color:#4b5563}
+.vrules em{flex:none;width:18px;height:18px;border-radius:50%;background:#e8eeff;color:#2961d9;font-size:10.5px;font-weight:700;font-style:normal;line-height:18px;text-align:center}
+.bsheet{position:absolute;inset:0;z-index:25;pointer-events:none}
+.bsheet .dimx{position:absolute;inset:0;background:rgba(28,32,41,.45);opacity:0;transition:opacity .3s}
+.bsheet .card2{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:12px 22px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;transform:translateY(105%);transition:transform .38s cubic-bezier(.2,.8,.2,1);box-shadow:0 -8px 30px rgba(20,30,60,.12)}
+.bsheet.open{pointer-events:auto}
+.bsheet.open .dimx{opacity:1}
+.bsheet.open .card2{transform:none}
+.bsheet .hdl{width:36px;height:4px;border-radius:2px;background:var(--line);margin-bottom:20px}
+.bsheet .art{position:relative;width:124px;height:92px;border-radius:16px;background:#e8eeff;margin-bottom:18px}
+.bsheet .art .doc{position:absolute;left:39px;top:14px;width:46px;height:62px;border-radius:5px;background:#fff;box-shadow:0 4px 12px rgba(41,97,217,.18);transform:rotate(-5deg);padding:9px 7px;display:flex;flex-direction:column;gap:5px}
+.bsheet .art .doc i{display:block;height:3px;border-radius:2px;background:#c9d3f5}
+.bsheet h2{margin:0;font-size:20px}
+.bsheet p{margin:6px 0 0;font-size:14px;line-height:1.43;color:var(--muted);max-width:280px}
+.bsheet .btns{display:flex;gap:12px;width:100%;margin-top:22px}
+.bsheet .btns .cta{border-radius:999px;padding:14px 8px}
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -452,11 +479,18 @@ canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-in
       <div class="how">
         <div class="lbl">How it works</div>
         <ol>
-          <li><span class="n">1</span><div class="col"><div class="t">Upload</div><div class="s">From one of the listed sources</div></div></li>
-          <li><span class="n">2</span><div class="col"><div class="t">Reading</div><div class="s">AI picks out your tests and checks the details</div></div></li>
-          <li><span class="n">3</span><div class="col"><div class="t">Verification</div><div class="s">We apply benefit, you book slot in meantime</div></div></li>
-          <li><span class="n">4</span><div class="col"><div class="t">Get tested</div><div class="s">At home, or at a lab near you.</div></div></li>
+          <li><span class="n">1</span><div class="col"><div class="t">Upload</div><div class="s">From one of the listed sources</div></div><span class="tm">Now</span></li>
+          <li><span class="n">2</span><div class="col"><div class="t">Reading</div><div class="s">AI picks out your tests and checks the details</div></div><span class="tm">5–10 sec</span></li>
+          <li><span class="n">3</span><div class="col"><div class="t">Verification</div><div class="s">We apply benefit, you book slot in meantime</div></div><span class="tm">Usually 5 min</span></li>
+          <li><span class="n">4</span><div class="col"><div class="t">Get tested</div><div class="s">At home, or at a lab near you.</div></div><span class="tm">Your slot</span></li>
         </ol>
+      </div>
+      <div class="vchk">
+        <div class="t">A valid prescription shows</div>
+        <div class="vrow">
+          <div class="vthumb" aria-hidden="true"><i style="left:7px;top:9px;width:28px;height:4px;background:#9aa3b2"></i><i style="left:7px;top:16px;width:20px;height:3px;background:#d5d9e0"></i><i style="left:7px;top:24px;width:48px;height:1px;background:var(--line)"></i><i style="left:7px;top:31px;width:24px;height:3px;background:#9aa3b2"></i><span class="rx">Rx</span><i style="left:20px;top:43px;width:20px;height:3px;background:#c9ced8"></i><i style="left:20px;top:50px;width:16px;height:3px;background:#c9ced8"></i><i style="left:20px;top:57px;width:18px;height:3px;background:#c9ced8"></i><svg style="position:absolute;left:7px;top:70px" width="24" height="9" viewBox="0 0 24 9" fill="none"><path d="M1 7c3-6 5-6 6-1s3 2 5-2 4-2 5 1 4 1 6-2" stroke="#9aa3b2" stroke-width="1.2" stroke-linecap="round"/></svg><i style="left:7px;top:82px;width:16px;height:3px;background:#d5d9e0"></i><b style="top:6px">1</b><b style="top:26px">2</b><b style="top:45px">3</b><b style="top:72px">4</b></div>
+          <ol class="vrules"><li><em>1</em>Doctor’s name, reg. no.</li><li><em>2</em>Patient’s name</li><li><em>3</em>Tests prescribed</li><li><em>4</em>Signed, dated in the last 30 days</li></ol>
+        </div>
       </div>
     </section>
 
@@ -607,6 +641,17 @@ canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-in
       <button class="cta" id="useAddr">Collect from this address</button>
     </div>
   </div>
+  <!-- confirm before reading: one deliberate tap instead of a slow trip back -->
+  <div class="bsheet" id="bsUse" aria-hidden="true">
+    <div class="dimx" data-bsclose></div>
+    <div class="card2" role="dialog" aria-modal="true" aria-labelledby="bsUseT">
+      <div class="hdl"></div>
+      <div class="art" aria-hidden="true"><div class="doc"><i></i><i style="width:70%"></i><i></i><i style="width:80%"></i><i style="width:55%"></i></div></div>
+      <h2 id="bsUseT">Use this prescription?</h2>
+      <p>We'll read your tests and patient details from it.</p>
+      <div class="btns"><button class="cta ghost" data-bsclose>Choose another</button><button class="cta" id="bsYes">Yes, use it</button></div>
+    </div>
+  </div>
   <canvas id="confetti"></canvas>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
@@ -663,7 +708,7 @@ function updateBack(){ $('#back').hidden=cur===5||(cur===4&&verified); }   // ap
 function clearT(){ timers.forEach(clearTimeout); timers=[]; }
 function later(fn,ms){ timers.push(setTimeout(fn,reduce?Math.min(ms,150):ms)); }
 function go(i){
-  clearT(); closeSheet();
+  clearT(); closeSheet(); closeBS();
   screens.forEach((s,k)=>{ s.classList.toggle('on',k===i); s.classList.toggle('past',k<i); });
   cur=i; updateBack(); screens[i].scrollTop=0;
   enter[i]&&enter[i]();
@@ -720,9 +765,15 @@ $('#confirmBtn').addEventListener('click',()=>go(5));
 $$('[data-view]').forEach(b=>b.addEventListener('click',()=>toast('Prototype: opens the prescription')));
 
 /* ---------- upload ---------- */
-$('#useCnh').addEventListener('click',()=>{ startFresh(); go(2); });
+/* confirm before reading */
+let pend=null;
+function askUse(fn){ pend=fn; const b=$('#bsUse'); b.classList.add('open'); b.setAttribute('aria-hidden','false'); setTimeout(()=>$('#bsYes').focus(),250); }
+function closeBS(){ const b=$('#bsUse'); b.classList.remove('open'); b.setAttribute('aria-hidden','true'); }
+$$('#bsUse [data-bsclose]').forEach(x=>x.addEventListener('click',()=>{ pend=null; closeBS(); }));
+$('#bsYes').addEventListener('click',()=>{ const f=pend; pend=null; closeBS(); if(f) f(); });
+$('#useCnh').addEventListener('click',()=>askUse(()=>{ startFresh(); go(2); }));
 $('#viewRx').addEventListener('click',()=>toast('Prototype: opens the prescription'));
-$$('[data-up]').forEach(b=>b.addEventListener('click',()=>{ startFresh(); if(b.dataset.up==='records') toast('Picked your latest prescription from Health records'); go(1); }));
+$$('[data-up]').forEach(b=>b.addEventListener('click',()=>askUse(()=>{ startFresh(); if(b.dataset.up==='records') toast('Picked your latest prescription from Health records'); go(1); })));
 
 /* ---------- review: remove a test, add it back ---------- */
 function renderReview(){
@@ -893,6 +944,7 @@ function reset(){ clearTimeout(vt); verified=false; vStarted=false; $('#vwrap').
 $('#again').addEventListener('click',reset);
 $('#restart').addEventListener('click',reset);
 $('#back').addEventListener('click',()=>{
+  if($('#bsUse').classList.contains('open')){ pend=null; closeBS(); return; }
   if($$('.sheet.open').length){ closeSheet(); return; }
   if(cur===0){ toast('Prototype: would return to Prescribed Services'); return; }
   if(cur===5||(cur===4&&verified)) return;   // approved or booked: the booking is locked
