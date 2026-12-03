@@ -1332,6 +1332,13 @@ const Cells=(function(){
     root.classList.toggle('work-sticky',mode==='sticky');
     if(cards[0]){cw=cards[0].el.offsetWidth;span=cw+parseFloat(getComputedStyle(host).columnGap||28);cards.forEach(c=>c.pv.style.setProperty('--u',(c.pv.offsetWidth/100).toFixed(2)+'px'))}
   }
+  /* the Explore my work button lands where all three cards already stand upright, so nobody has to scroll to finish the assembly */
+  const DONE=.9;let settle=false;
+  window.workLanding=function(){
+    const vh=innerHeight,r=work.getBoundingClientRect();
+    if(mode==='sticky')return r.top+scrollY-(vh*.55-DONE*(r.height-vh+vh*.55));
+    settle=true;kick();return null;   // smaller screens: stand the cards up at once
+  };
   const KEYS=['dx','dy','rx','rz','lx','lz','s','lift'];
   function mix(A,B,t){const o={};KEYS.forEach(k=>o[k]=lerp(A[k],B[k],t));return o}
   const FINAL={dx:0,dy:0,rx:0,rz:0,lx:0,lz:0,s:1,lift:1};
@@ -1360,7 +1367,7 @@ const Cells=(function(){
     cards.forEach((c,i)=>{
       let s;
       if(mode==='sticky')s=stateSticky(p,i);
-      else if(mode==='flow'){const r=c.el.getBoundingClientRect();s=stateFlow(clamp((vh-r.top)/(vh*.75),0,1))}
+      else if(mode==='flow'&&!settle){const r=c.el.getBoundingClientRect();s=stateFlow(clamp((vh-r.top)/(vh*.75),0,1))}
       else s=FINAL;
       // hover tilt only once a card has stood up
       const settled=s.rx<1;
@@ -1382,7 +1389,7 @@ const Cells=(function(){
   function kick(){if(!raf)raf=requestAnimationFrame(frame)}
   addEventListener('scroll',()=>{if(inView)kick()},{passive:true});
   addEventListener('resize',()=>{measure();kick()});
-  new IntersectionObserver(es=>{inView=es[0].isIntersecting;if(inView)kick()},{rootMargin:'200px 0px'}).observe(work);
+  new IntersectionObserver(es=>{inView=es[0].isIntersecting;if(!inView&&es[0].boundingClientRect.top>0)settle=false;if(inView)kick()},{rootMargin:'200px 0px'}).observe(work);
   measure();kick();
 })();
 
@@ -1674,7 +1681,8 @@ const Cells=(function(){
     showView(toAbout?'about':'home');
     const el=toAbout?document.getElementById('about'):(id==='top'?null:document.getElementById(id));
     const hh=document.querySelector('header.nav').offsetHeight;
-    const top=toAbout||!el?0:Math.max(0,el.getBoundingClientRect().top+scrollY-hh-8);
+    let top=toAbout||!el?0:Math.max(0,el.getBoundingClientRect().top+scrollY-hh-8);
+    if(id==='work'&&window.workLanding){const y=window.workLanding();if(y!=null)top=y}
     scrollTo({top,behavior:smooth?'smooth':'instant'});
     if(el){el.setAttribute('tabindex','-1');el.focus({preventScroll:true})}
   }
