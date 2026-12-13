@@ -1,6 +1,6 @@
 # Divyangi's Design Lab
 
-The portfolio website of Divyangi Tiwari, UX researcher and designer.
+The portfolio website of Divyangi Tiwari, product designer.
 
 This repository is the live site, published with GitHub Pages from the root of `main`: https://divyangit28-sys.github.io/Portfolio-/
 Every push to `main` goes live within a minute or two. There is no build step.
