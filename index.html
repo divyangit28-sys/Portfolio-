@@ -681,9 +681,9 @@ html.hero-recede .hero > *{transform-origin:50% 42%;transform:perspective(1000px
       <div class="tales-glow" aria-hidden="true"></div>
       <div class="tales-track">
         <!-- one card per tale; add a new <article class="tcard tc-cover"> here when the next tale is ready -->
-        <article class="tcard tc-cover" aria-label="Designing the wait: case study" data-tale="tales/designing-the-wait/index.html" data-title="Designing the wait">
+        <article class="tcard tc-cover" aria-label="Designing the wait: case study" data-tale="tales/designing-the-wait/index.html?v=20261214" data-title="Designing the wait">
           <a href="tales/designing-the-wait/" target="_blank" rel="noopener">
-            <img src="tales/designing-the-wait.jpg" alt="Cover: Designing the wait. 20% less drop-off during prescription review." draggable="false">
+            <img src="tales/designing-the-wait.jpg?v=20261214" alt="Cover: Designing the wait. 20% less drop-off during prescription review." draggable="false">
             <span class="tc-open">Read the story</span>
           </a>
         </article>
@@ -704,7 +704,7 @@ html.hero-recede .hero > *{transform-origin:50% 42%;transform:perspective(1000px
         <div class="cv-intro">
           <p>Product designer with 4+ years in healthtech and B2B logistics, turning user research and product analytics into shipped designs that move metrics.</p>
           <div class="cv-cta">
-            <a class="btn" id="dl-resume" href="resume/Divyangi_Tiwari_Product_Designer_Resume_14Dec2026.pdf" download="Divyangi_Tiwari_Product_Designer_Resume.pdf">Download resume <svg class="dl-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
+            <a class="btn" id="dl-resume" href="resume/Divyangi_Tiwari_Product_Designer_Resume_14Dec2026.pdf?v=20261214" download="Divyangi_Tiwari_Product_Designer_Resume.pdf">Download resume <svg class="dl-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
             <span class="dl-msg" id="dl-msg" role="status" aria-live="polite">PDF · 1 page</span>
           </div>
         </div>
@@ -1219,7 +1219,7 @@ const Cells=(function(){
       const cs=COVER_STATS[p.id];let badge='';
       if(cs&&cs.pill)badge=`<div class="L cv-pill" style="--z:24;--a:${cs.color}"><b>${esc(cs.pill[0])}</b><span>${esc(cs.pill[1])}</span></div>`;
       else if(cs&&cs.stats)badge=`<div class="L cv-stats" style="--z:24;--a:${cs.color}">${cs.stats.map(x=>`<div><span>${esc(x[0])}</span><b>${esc(x[1])}</b></div>`).join('')}</div>`;
-      return `<div class="pv pv-cover" aria-hidden="true"><div class="pv-plate" style="--g:${hex(v.ground,'#F4F4F6')}"></div><img class="L" style="--z:6" src="${esc(p.cover)}" alt="" loading="lazy" decoding="async">${badge}</div>`;
+      return `<div class="pv pv-cover" aria-hidden="true"><div class="pv-plate" style="--g:${hex(v.ground,'#F4F4F6')}"></div><img class="L" style="--z:6" src="${esc(p.cover)}?v=20261214" alt="" loading="lazy" decoding="async">${badge}</div>`;
     }
     const vars=`--g:${hex(v.ground,'#F4F4F6')};--ink:${hex(v.ink,'#26232D')};--soft:${hex(v.soft,'#77737F')};--a:${hex(v.accent,'#A985C6')};--mint:${hex(v.mint,'#8FCFBF')}`;
     let layers='';
