@@ -1,38 +1,38 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><style>body{font-family:Roboto, system-ui, -apple-system, Arial, sans-serif}button,input,select,textarea{font-family:inherit}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>F16s design system: Patterns · Divyangi Tiwari</title>
 <meta name="author" content="Divyangi Tiwari">
 <link rel="icon" href="../../avatar.png">
 
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Sora:wght@300;400;500;600&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&amp;display=swap">
 <style>
 body{margin:0}
 *{box-sizing:border-box}
-.ey{font-family:'Manrope',sans-serif;font-weight:600;font-size:16px;line-height:1;letter-spacing:.18em;text-transform:uppercase;color:#6f788b;}
+.ey{font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:600;font-size:16px;line-height:1;letter-spacing:.18em;text-transform:uppercase;color:#6f788b;}
 .card{background:#ffffff;border:1px solid #e6e8ed;border-radius:28px;padding:40px 44px;}
 .dc{background:#ffffff;border:1px solid #e6e8ed;border-radius:28px;padding:32px 36px;}
-.lbl{font-family:'Manrope',sans-serif;font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#8a93a6;}
+.lbl{font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#8a93a6;}
 .note{font-size:15px;line-height:1.5;color:#6f788b;}
-.sub{font-family:'Sora',sans-serif;font-weight:400;font-size:22px;letter-spacing:-.4px;}
-.r{font-family:'Roboto',sans-serif;}
-.badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:6px;font-family:'Roboto',sans-serif;font-weight:500;font-size:13px;}
-.nv{display:flex;align-items:center;gap:12px;padding:11px 16px;font-family:'Roboto',sans-serif;font-size:16px;color:#676767;border-radius:999px;}
+.sub{font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:400;font-size:22px;letter-spacing:-.4px;}
+.r{font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;}
+.badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:6px;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:500;font-size:13px;}
+.nv{display:flex;align-items:center;gap:12px;padding:11px 16px;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:16px;color:#676767;border-radius:999px;}
 .step{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.45;color:#3d4454;}
-.step .n{width:24px;height:24px;border-radius:50%;flex:none;background:#e9eff9;color:#355594;font-family:'Roboto',sans-serif;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.step .n{width:24px;height:24px;border-radius:50%;flex:none;background:#e9eff9;color:#355594;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;}
 .a11y .t{font-size:19px;font-weight:600;margin-top:16px;}
 .a11y .d{font-size:15px;line-height:1.55;color:#5f6778;margin-top:8px;}
 .ic{width:44px;height:44px;border-radius:14px;background:#e9eff9;display:flex;align-items:center;justify-content:center;}
-.drow{display:grid;grid-template-columns:140px 1fr 1fr 110px;gap:12px;align-items:center;padding:12px 0;border-top:1px solid #edf1f7;font-family:'Roboto',sans-serif;font-size:14px;color:#4c4c4c;}
+.drow{display:grid;grid-template-columns:140px 1fr 1fr 110px;gap:12px;align-items:center;padding:12px 0;border-top:1px solid #edf1f7;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:14px;color:#4c4c4c;}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"><style>
+<style>
 /* shared case-study header: the portfolio's top bar, with the way back, the project and its sections */
 .dt-nav{--dt-ink:#3E3C46;--dt-muted:#6E6A78;--dt-line:#E6E4EA;--dt-lav:#E9DAF1;--dt-lav-ink:#745290;
   position:sticky;top:env(safe-area-inset-top,0px);z-index:60;background:rgba(255,255,255,.97);
   -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--dt-line);
-  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--dt-ink);
+  font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;color:var(--dt-ink);
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-sizing:border-box;text-align:left}
 .dt-nav *{box-sizing:border-box}
 .dt-nav-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:14px;height:60px}
@@ -60,7 +60,7 @@ body{margin:0}
 <div class="pf-board">
 
 
-<div style="width:1400px;height:4800px;box-sizing:border-box;padding:72px 120px;display:flex;flex-direction:column;background:#f3f4f6;font-family:'Manrope',sans-serif;color:#2b3140;">
+<div style="width:1400px;height:4800px;box-sizing:border-box;padding:72px 120px;display:flex;flex-direction:column;background:#f3f4f6;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;color:#2b3140;">
 
   <!-- top bar -->
   <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:28px;border-bottom:1px solid #e3e5ea;">
@@ -71,7 +71,7 @@ body{margin:0}
   </div>
 
   <div class="ey" style="margin-top:96px;">08 — Design system · Patterns</div>
-  <h2 style="margin:28px 0 0;max-width:1000px;font-family:'Sora',sans-serif;font-weight:400;font-size:72px;line-height:1.06;letter-spacing:-2.6px;">Built for freight work</h2>
+  <h2 style="margin:28px 0 0;max-width:1000px;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:400;font-size:72px;line-height:1.06;letter-spacing:-2.6px;">Built for freight work</h2>
   <p style="margin:28px 0 0;max-width:860px;font-size:24px;line-height:1.55;color:#5f6778;">How people move around the product, the components only a freight platform needs, and the patterns for the tasks they repeat every day.</p>
 
   <!-- navigation -->
@@ -94,7 +94,7 @@ body{margin:0}
           <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;">
             <div class="r" style="font-size:26px;line-height:32px;font-weight:500;color:#4c4c4c;">Email details</div>
             <div style="display:flex;align-items:center;gap:14px;">
-              <span style="position:relative;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#466cb6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"></path><path d="M10 20a2 2 0 004 0"></path></svg><span style="position:absolute;right:-6px;top:-6px;width:16px;height:16px;border-radius:50%;background:#e00c0c;color:#ffffff;font-family:'Roboto';font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;">7</span></span>
+              <span style="position:relative;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#466cb6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"></path><path d="M10 20a2 2 0 004 0"></path></svg><span style="position:absolute;right:-6px;top:-6px;width:16px;height:16px;border-radius:50%;background:#e00c0c;color:#ffffff;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;">7</span></span>
               <span class="r" style="display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;background:#ffffff;border:1px solid #e5edff;"><span style="width:32px;height:32px;border-radius:50%;background:#d6e2f5;"></span><span style="font-size:14px;color:#4c4c4c;line-height:1.2;">Raman Aditya<br><span style="font-size:12px;color:#656879;">Pricing · BLR</span></span></span>
             </div>
           </div>

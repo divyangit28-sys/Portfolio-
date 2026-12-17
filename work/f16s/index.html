@@ -7,16 +7,16 @@
 <meta name="author" content="Divyangi Tiwari">
 <link rel="icon" href="../../avatar.png">
 
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Sora:wght@300;400;500&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&amp;display=swap">
 <style>
 body{margin:0;background:#f3f4f6}
 *{box-sizing:border-box}
 img{display:block;max-width:100%}
 a{color:#4f6fae}a:hover{color:#355594}
 .wrap{max-width:1160px;margin:0 auto;padding:0 20px;box-sizing:content-box}
-.ey{font-family:'Manrope',sans-serif;font-weight:600;font-size:14px;line-height:1.2;letter-spacing:.18em;text-transform:uppercase;color:#5f6778}
-.h2{margin:18px 0 0;font-family:'Sora',sans-serif;font-weight:400;font-size:clamp(34px,4.4vw,58px);line-height:1.08;letter-spacing:-.035em;color:#2b3140}
-.h3{margin:0;font-family:'Sora',sans-serif;font-weight:400;font-size:clamp(22px,2vw,26px);line-height:1.25;letter-spacing:-.02em;color:#2b3140}
+.ey{font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:600;font-size:14px;line-height:1.2;letter-spacing:.18em;text-transform:uppercase;color:#5f6778}
+.h2{margin:18px 0 0;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:400;font-size:clamp(34px,4.4vw,58px);line-height:1.08;letter-spacing:-.035em;color:#2b3140}
+.h3{margin:0;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:400;font-size:clamp(22px,2vw,26px);line-height:1.25;letter-spacing:-.02em;color:#2b3140}
 .lead{margin:0;font-size:clamp(17px,1.5vw,20px);line-height:1.6;color:#5f6778}
 .body{font-size:16px;line-height:1.6;color:#5f6778}
 .card{background:#ffffff;border:1px solid #e6e8ed;border-radius:28px}
@@ -24,17 +24,17 @@ a{color:#4f6fae}a:hover{color:#355594}
 /* 30-second summary at the top: problem, role, decisions, outcome, and the AI's job on its own */
 .tl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
 .tl{padding:24px 24px 26px;display:flex;flex-direction:column;gap:12px;min-width:0;box-shadow:0 24px 48px -32px rgba(40,60,100,.25)}
-.tl-k{font-family:'Manrope',sans-serif;font-weight:600;font-size:12px;line-height:1.2;letter-spacing:.18em;text-transform:uppercase;color:#5f6778}
+.tl-k{font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:600;font-size:12px;line-height:1.2;letter-spacing:.18em;text-transform:uppercase;color:#5f6778}
 .tl .body{font-size:15px;line-height:1.55;margin:0}
 .tl ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.45;color:#3d4454}
 .tl li{padding-left:16px;position:relative}
 .tl li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:#466CB6}
 .tl .tl-res li{padding-left:0;color:#5f6778}.tl .tl-res li::before{display:none}
-.tl-res b{display:block;font-family:'Sora',sans-serif;font-weight:400;font-size:24px;letter-spacing:-.03em;line-height:1.2;color:#2b3140}
+.tl-res b{display:block;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:400;font-size:24px;letter-spacing:-.03em;line-height:1.2;color:#2b3140}
 .tl-ai{margin-top:16px;border-radius:28px;padding:clamp(22px,3vw,32px);background:radial-gradient(620px 260px at 0% 0%,rgba(140,175,235,.35),transparent 70%),linear-gradient(135deg,#253f73,#355594 55%,#466CB6);box-shadow:0 30px 60px -32px rgba(30,50,90,.55);display:flex;flex-direction:column;gap:18px}
 .tl-ai-h{display:flex;align-items:center;gap:12px}
-.tl-ai-h h3{margin:0;font-family:'Sora',sans-serif;font-weight:400;font-size:22px;letter-spacing:-.02em;color:#fff}
-.tl-orb{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:'Manrope',sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;color:#fff;background:radial-gradient(circle at 35% 30%,#d6e4ff,#7ea0e0 55%,#355594);box-shadow:0 0 0 4px rgba(214,228,255,.16),0 0 18px 2px rgba(160,190,240,.5)}
+.tl-ai-h h3{margin:0;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:400;font-size:22px;letter-spacing:-.02em;color:#fff}
+.tl-orb{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;color:#fff;background:radial-gradient(circle at 35% 30%,#d6e4ff,#7ea0e0 55%,#355594);box-shadow:0 0 0 4px rgba(214,228,255,.16),0 0 18px 2px rgba(160,190,240,.5)}
 .tl-ai-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .tl-ai-g > div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .tl-ai .tl-k{color:#bcd0f5}
@@ -55,13 +55,12 @@ a{color:#4f6fae}a:hover{color:#355594}
 .chip{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 13px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap}
 .scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
 <style>
 /* shared case-study header: the portfolio's top bar, with the way back, the project and its sections */
 .dt-nav{--dt-ink:#3E3C46;--dt-muted:#6E6A78;--dt-line:#E6E4EA;--dt-lav:#E9DAF1;--dt-lav-ink:#745290;
   position:sticky;top:env(safe-area-inset-top,0px);z-index:60;background:rgba(255,255,255,.97);
   -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--dt-line);
-  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--dt-ink);
+  font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;color:var(--dt-ink);
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-sizing:border-box;text-align:left}
 .dt-nav *{box-sizing:border-box}
 .dt-nav-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:14px;height:60px}
@@ -89,7 +88,7 @@ a{color:#4f6fae}a:hover{color:#355594}
 
 
 
-<div style="background:#f3f4f6;font-family:'Manrope',sans-serif;color:#2b3140;padding-bottom:clamp(80px,10vw,136px);">
+<div style="background:#f3f4f6;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;color:#2b3140;padding-bottom:clamp(80px,10vw,136px);">
 
   <!-- top bar -->
   <header class="dt-nav"><div class="dt-nav-in"><a class="dt-home" href="../../#work" aria-label="Back to the portfolio"><span class="dt-arr" aria-hidden="true">←</span><img src="data:image/png;base64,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" alt="" width="32" height="32"><span class="dt-lab">Divyangi <b>Tiwari</b></span></a><span class="dt-sep" aria-hidden="true"></span><span class="dt-proj">F16s freight platform</span><nav class="dt-links" aria-label="Sections"><a href="#research">Research</a><a href="#users">Users</a><a href="#process">Process</a><a href="#design">Design</a><a href="#solution">Solution</a><a href="#results">Results</a><a href="#walkthrough">Walkthrough</a><a href="#system">Design system</a></nav><a class="dt-cta" href="design-system-foundations.html">Full design system →</a></div></header>
@@ -97,7 +96,7 @@ a{color:#4f6fae}a:hover{color:#355594}
   <!-- hero -->
   <section id="top" class="wrap" style="padding-top:clamp(56px,8vw,112px);">
     <div class="ey">UX case study · Freight operations</div>
-    <h1 style="margin:24px 0 0;max-width:1000px;font-family:'Sora',sans-serif;font-weight:400;font-size:clamp(44px,6.6vw,88px);line-height:1.03;letter-spacing:-.04em;">A one-stop platform for freight companies</h1>
+    <h1 style="margin:24px 0 0;max-width:1000px;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:400;font-size:clamp(44px,6.6vw,88px);line-height:1.03;letter-spacing:-.04em;">A one-stop platform for freight companies</h1>
     <p class="lead" style="margin-top:28px;max-width:780px;font-size:clamp(18px,1.8vw,23px);">Taking freight teams from cumbersome paperwork to an AI-enabled system: no more retyping documents, chasing shipment status or handing out tasks by word of mouth.</p>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px 32px;margin-top:56px;padding-top:28px;border-top:1px solid #e3e5ea;">
@@ -110,10 +109,10 @@ a{color:#4f6fae}a:hover{color:#355594}
     <div style="margin-top:28px;padding:22px 26px;border-radius:22px;background:#ffffff;border:1px solid #e6e8ed;box-shadow:0 20px 40px -30px rgba(40,60,100,.25);">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;"><span class="ey" style="font-size:12px;color:#2f7a68;">Results at a glance</span><a href="#results" style="font-size:14px;font-weight:600;text-decoration:none;">See the results ↓</a></div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px 32px;margin-top:18px;">
-        <div style="display:flex;align-items:baseline;gap:12px;min-width:0;"><span style="font-family:'Sora',sans-serif;font-weight:400;font-size:clamp(30px,3vw,40px);letter-spacing:-.04em;line-height:1;color:#2b3140;">80%</span><span style="font-size:15px;line-height:1.35;color:#5f6778;">less documentation time, 30 to 6 min</span></div>
-        <div style="display:flex;align-items:baseline;gap:12px;min-width:0;"><span style="font-family:'Sora',sans-serif;font-weight:400;font-size:clamp(30px,3vw,40px);letter-spacing:-.04em;line-height:1;color:#2b3140;">80%</span><span style="font-size:15px;line-height:1.35;color:#5f6778;">fewer calls, 10 to 2 per client</span></div>
-        <div style="display:flex;align-items:baseline;gap:12px;min-width:0;"><span style="font-family:'Sora',sans-serif;font-weight:400;font-size:clamp(30px,3vw,40px);letter-spacing:-.04em;line-height:1;color:#2b3140;">+34%</span><span style="font-size:15px;line-height:1.35;color:#5f6778;">client retention</span></div>
-        <div style="display:flex;align-items:baseline;gap:12px;min-width:0;"><span style="font-family:'Sora',sans-serif;font-weight:400;font-size:clamp(30px,3vw,40px);letter-spacing:-.04em;line-height:1;color:#2b3140;">4</span><span style="font-size:15px;line-height:1.35;color:#5f6778;">new clients in 3 weeks</span></div>
+        <div style="display:flex;align-items:baseline;gap:12px;min-width:0;"><span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:400;font-size:clamp(30px,3vw,40px);letter-spacing:-.04em;line-height:1;color:#2b3140;">80%</span><span style="font-size:15px;line-height:1.35;color:#5f6778;">less documentation time, 30 to 6 min</span></div>
+        <div style="display:flex;align-items:baseline;gap:12px;min-width:0;"><span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:400;font-size:clamp(30px,3vw,40px);letter-spacing:-.04em;line-height:1;color:#2b3140;">80%</span><span style="font-size:15px;line-height:1.35;color:#5f6778;">fewer calls, 10 to 2 per client</span></div>
+        <div style="display:flex;align-items:baseline;gap:12px;min-width:0;"><span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:400;font-size:clamp(30px,3vw,40px);letter-spacing:-.04em;line-height:1;color:#2b3140;">+34%</span><span style="font-size:15px;line-height:1.35;color:#5f6778;">client retention</span></div>
+        <div style="display:flex;align-items:baseline;gap:12px;min-width:0;"><span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:400;font-size:clamp(30px,3vw,40px);letter-spacing:-.04em;line-height:1;color:#2b3140;">4</span><span style="font-size:15px;line-height:1.35;color:#5f6778;">new clients in 3 weeks</span></div>
       </div>
     </div>
 
@@ -169,7 +168,7 @@ a{color:#4f6fae}a:hover{color:#355594}
           <div style="padding:30px 32px 28px;background:#f7f8fa;border-bottom:1px solid #eceef2;">
             <div style="display:flex;align-items:center;justify-content:space-between;">
               <span class="ey" style="font-size:12px;">The problem</span>
-              <span style="font-family:'Sora',sans-serif;font-weight:300;font-size:22px;color:#7b90bf;">01</span>
+              <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:300;font-size:22px;color:#7b90bf;">01</span>
             </div>
             <div style="font-size:21px;font-weight:600;margin-top:16px;">Manual paperwork</div>
             <div class="body" style="margin-top:8px;">The same details retyped across every document.</div>
@@ -187,7 +186,7 @@ a{color:#4f6fae}a:hover{color:#355594}
           <div style="padding:30px 32px 28px;background:#f7f8fa;border-bottom:1px solid #eceef2;">
             <div style="display:flex;align-items:center;justify-content:space-between;">
               <span class="ey" style="font-size:12px;">The problem</span>
-              <span style="font-family:'Sora',sans-serif;font-weight:300;font-size:22px;color:#7b90bf;">02</span>
+              <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:300;font-size:22px;color:#7b90bf;">02</span>
             </div>
             <div style="font-size:21px;font-weight:600;margin-top:16px;">No shipment visibility</div>
             <div class="body" style="margin-top:8px;">Customers chase status by email, phone and WhatsApp.</div>
@@ -205,7 +204,7 @@ a{color:#4f6fae}a:hover{color:#355594}
           <div style="padding:30px 32px 28px;background:#f7f8fa;border-bottom:1px solid #eceef2;">
             <div style="display:flex;align-items:center;justify-content:space-between;">
               <span class="ey" style="font-size:12px;">The problem</span>
-              <span style="font-family:'Sora',sans-serif;font-weight:300;font-size:22px;color:#7b90bf;">03</span>
+              <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:300;font-size:22px;color:#7b90bf;">03</span>
             </div>
             <div style="font-size:21px;font-weight:600;margin-top:16px;">No system for teams</div>
             <div class="body" style="margin-top:8px;">Tasks handed out verbally and in chat.</div>
@@ -236,7 +235,7 @@ a{color:#4f6fae}a:hover{color:#355594}
       <div class="card" style="padding:36px;grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:32px 56px;align-items:center;">
         <div style="flex:1 1 260px;">
           <div class="ey" style="font-size:12px;">Time per enquiry</div>
-          <div style="font-family:'Sora',sans-serif;font-weight:300;font-size:clamp(56px,6vw,76px);line-height:1;letter-spacing:-.04em;margin-top:20px;">~30<span style="font-size:28px;color:#6f7f9f;letter-spacing:-.01em;"> min</span></div>
+          <div style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:300;font-size:clamp(56px,6vw,76px);line-height:1;letter-spacing:-.04em;margin-top:20px;">~30<span style="font-size:28px;color:#6f7f9f;letter-spacing:-.01em;"> min</span></div>
           <div class="body" style="margin-top:14px;max-width:320px;">of re-keying and cross-checking the same details for every new enquiry.</div>
         </div>
         <div style="flex:2 1 520px;min-width:0;">
@@ -437,22 +436,22 @@ a{color:#4f6fae}a:hover{color:#355594}
         
           <div style="padding:28px 24px 24px;border-left:1px solid #eceef2;display:flex;flex-direction:column;align-items:flex-start;gap:16px;">
             <div style="width:48px;height:48px;border-radius:50%;flex:none;background:#e9eff9;display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f6fae" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg></div>
-            <div style="font-family:'Sora',sans-serif;font-size:20px;letter-spacing:-.02em;line-height:1.25;">Sales team</div>
+            <div style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:20px;letter-spacing:-.02em;line-height:1.25;">Sales team</div>
           </div>
         
           <div style="padding:28px 24px 24px;border-left:1px solid #eceef2;display:flex;flex-direction:column;align-items:flex-start;gap:16px;">
             <div style="width:48px;height:48px;border-radius:50%;flex:none;background:#e9eff9;display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f6fae" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6z M9 7h6 M9 12h.01 M12 12h.01 M15 12h.01 M9 16h.01 M12 16h.01 M15 16h.01"></path></svg></div>
-            <div style="font-family:'Sora',sans-serif;font-size:20px;letter-spacing:-.02em;line-height:1.25;">Pricing team</div>
+            <div style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:20px;letter-spacing:-.02em;line-height:1.25;">Pricing team</div>
           </div>
         
           <div style="padding:28px 24px 24px;border-left:1px solid #eceef2;display:flex;flex-direction:column;align-items:flex-start;gap:16px;">
             <div style="width:48px;height:48px;border-radius:50%;flex:none;background:#e9eff9;display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f6fae" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5L12 3.5l8.5 4v9L12 20.5l-8.5-4z M3.5 7.5L12 11.5l8.5-4 M12 11.5v9"></path></svg></div>
-            <div style="font-family:'Sora',sans-serif;font-size:20px;letter-spacing:-.02em;line-height:1.25;">Operations team</div>
+            <div style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:20px;letter-spacing:-.02em;line-height:1.25;">Operations team</div>
           </div>
         
           <div style="padding:28px 24px 24px;border-left:1px solid #eceef2;display:flex;flex-direction:column;align-items:flex-start;gap:16px;">
             <div style="width:48px;height:48px;border-radius:50%;flex:none;background:#e9eff9;display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f6fae" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H3z M3 7l12-4v4 M17 13.5h.01"></path></svg></div>
-            <div style="font-family:'Sora',sans-serif;font-size:20px;letter-spacing:-.02em;line-height:1.25;">Finance team</div>
+            <div style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:20px;letter-spacing:-.02em;line-height:1.25;">Finance team</div>
           </div>
         
 
@@ -537,32 +536,32 @@ a{color:#4f6fae}a:hover{color:#355594}
           <div style="margin-top:18px;border-top:1px solid #eceef2;">
             
               <div style="display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid #eceef2;font-size:16px;line-height:1.45;">
-                <span style="font-family:'Sora',sans-serif;font-weight:300;font-size:13px;color:#6f7f9f;min-width:20px;">01</span>
+                <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:300;font-size:13px;color:#6f7f9f;min-width:20px;">01</span>
                 <span><span style="font-weight:600;">Meeting 1:</span> <span style="color:#5f6778;">founder vision, problems, blockers, full process</span></span>
               </div>
             
               <div style="display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid #eceef2;font-size:16px;line-height:1.45;">
-                <span style="font-family:'Sora',sans-serif;font-weight:300;font-size:13px;color:#6f7f9f;min-width:20px;">02</span>
+                <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:300;font-size:13px;color:#6f7f9f;min-width:20px;">02</span>
                 <span><span style="font-weight:600;">Process document</span> <span style="color:#5f6778;">and flow, with blockers</span></span>
               </div>
             
               <div style="display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid #eceef2;font-size:16px;line-height:1.45;">
-                <span style="font-family:'Sora',sans-serif;font-weight:300;font-size:13px;color:#6f7f9f;min-width:20px;">03</span>
+                <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:300;font-size:13px;color:#6f7f9f;min-width:20px;">03</span>
                 <span><span style="font-weight:600;">Information architecture</span> <span style="color:#5f6778;"></span></span>
               </div>
             
               <div style="display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid #eceef2;font-size:16px;line-height:1.45;">
-                <span style="font-family:'Sora',sans-serif;font-weight:300;font-size:13px;color:#6f7f9f;min-width:20px;">04</span>
+                <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:300;font-size:13px;color:#6f7f9f;min-width:20px;">04</span>
                 <span><span style="font-weight:600;">Product flow</span> <span style="color:#5f6778;"></span></span>
               </div>
             
               <div style="display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid #eceef2;font-size:16px;line-height:1.45;">
-                <span style="font-family:'Sora',sans-serif;font-weight:300;font-size:13px;color:#6f7f9f;min-width:20px;">05</span>
+                <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:300;font-size:13px;color:#6f7f9f;min-width:20px;">05</span>
                 <span><span style="font-weight:600;">Website vision</span> <span style="color:#5f6778;">understood</span></span>
               </div>
             
               <div style="display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid #eceef2;font-size:16px;line-height:1.45;">
-                <span style="font-family:'Sora',sans-serif;font-weight:300;font-size:13px;color:#6f7f9f;min-width:20px;">06</span>
+                <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:300;font-size:13px;color:#6f7f9f;min-width:20px;">06</span>
                 <span><span style="font-weight:600;">Meeting 3:</span> <span style="color:#5f6778;">wireframes</span></span>
               </div>
             
@@ -578,17 +577,17 @@ a{color:#4f6fae}a:hover{color:#355594}
           <div style="margin-top:18px;border-top:1px solid #eceef2;">
             
               <div style="display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid #eceef2;font-size:16px;line-height:1.45;">
-                <span style="font-family:'Sora',sans-serif;font-weight:300;font-size:13px;color:#6f7f9f;min-width:20px;">01</span>
+                <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:300;font-size:13px;color:#6f7f9f;min-width:20px;">01</span>
                 <span><span style="font-weight:600;">Prototypes</span> <span style="color:#5f6778;"></span></span>
               </div>
             
               <div style="display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid #eceef2;font-size:16px;line-height:1.45;">
-                <span style="font-family:'Sora',sans-serif;font-weight:300;font-size:13px;color:#6f7f9f;min-width:20px;">02</span>
+                <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:300;font-size:13px;color:#6f7f9f;min-width:20px;">02</span>
                 <span><span style="font-weight:600;">Design system</span> <span style="color:#5f6778;"></span></span>
               </div>
             
               <div style="display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid #eceef2;font-size:16px;line-height:1.45;">
-                <span style="font-family:'Sora',sans-serif;font-weight:300;font-size:13px;color:#6f7f9f;min-width:20px;">03</span>
+                <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:300;font-size:13px;color:#6f7f9f;min-width:20px;">03</span>
                 <span><span style="font-weight:600;">Founder reviews</span> <span style="color:#5f6778;">of both</span></span>
               </div>
             
@@ -604,12 +603,12 @@ a{color:#4f6fae}a:hover{color:#355594}
           <div style="margin-top:18px;border-top:1px solid #eceef2;">
             
               <div style="display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid #eceef2;font-size:16px;line-height:1.45;">
-                <span style="font-family:'Sora',sans-serif;font-weight:300;font-size:13px;color:#6f7f9f;min-width:20px;">01</span>
+                <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:300;font-size:13px;color:#6f7f9f;min-width:20px;">01</span>
                 <span><span style="font-weight:600;">Full prototype</span> <span style="color:#5f6778;"></span></span>
               </div>
             
               <div style="display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid #eceef2;font-size:16px;line-height:1.45;">
-                <span style="font-family:'Sora',sans-serif;font-weight:300;font-size:13px;color:#6f7f9f;min-width:20px;">02</span>
+                <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:300;font-size:13px;color:#6f7f9f;min-width:20px;">02</span>
                 <span><span style="font-weight:600;">Testing</span> <span style="color:#5f6778;"></span></span>
               </div>
             
@@ -624,22 +623,22 @@ a{color:#4f6fae}a:hover{color:#355594}
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px;margin-top:28px;">
           <div>
             <div style="width:48px;height:48px;border-radius:15px;background:#e9eff9;display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f6fae" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 13.5h6l-1 7.5 8-10.5h-6z"></path></svg></div>
-            <div style="font-family:'Sora',sans-serif;font-size:20px;line-height:1.3;letter-spacing:-.02em;margin-top:18px;">AI extraction for documentation</div>
+            <div style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:20px;line-height:1.3;letter-spacing:-.02em;margin-top:18px;">AI extraction for documentation</div>
           </div>
           <div>
             <div style="width:48px;height:48px;border-radius:15px;background:#e9eff9;display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f6fae" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.6-6-10a6 6 0 1112 0c0 4.4-6 10-6 10z"></path><circle cx="12" cy="11" r="2.2"></circle></svg></div>
-            <div style="font-family:'Sora',sans-serif;font-size:20px;line-height:1.3;letter-spacing:-.02em;margin-top:18px;">Shipment tracking and visibility</div>
+            <div style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:20px;line-height:1.3;letter-spacing:-.02em;margin-top:18px;">Shipment tracking and visibility</div>
           </div>
           <div>
             <div style="width:48px;height:48px;border-radius:15px;background:#e9eff9;display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f6fae" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3"></circle><path d="M3 19.5c.5-3 3-4.8 6-4.8s5.5 1.8 6 4.8"></path><path d="M16.5 6a2.6 2.6 0 010 5M18 14.8c1.6.6 2.7 2 3 4.2"></path></svg></div>
-            <div style="font-family:'Sora',sans-serif;font-size:20px;line-height:1.3;letter-spacing:-.02em;margin-top:18px;">Employee management</div>
+            <div style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:20px;line-height:1.3;letter-spacing:-.02em;margin-top:18px;">Employee management</div>
           </div>
         </div>
       </div>
       <div style="flex:1 1 260px;border:1px dashed #c3cede;border-radius:28px;padding:36px 40px;">
         <span class="chip" style="background:#eceef2;color:#5f6778;">Out of scope</span>
         <div style="width:48px;height:48px;border-radius:15px;background:#eceef2;display:flex;align-items:center;justify-content:center;margin-top:28px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7a8396" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H3z"></path><path d="M3 7l12-4v4M17 13.5h.01"></path></svg></div>
-        <div style="font-family:'Sora',sans-serif;font-size:20px;line-height:1.3;letter-spacing:-.02em;margin-top:18px;color:#5f6778;">Accounting system</div>
+        <div style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:20px;line-height:1.3;letter-spacing:-.02em;margin-top:18px;color:#5f6778;">Accounting system</div>
         <div class="body" style="margin-top:6px;font-size:15px;">Planned for the next phase</div>
       </div>
     </div>
@@ -652,46 +651,46 @@ a{color:#4f6fae}a:hover{color:#355594}
       
         <div class="card" style="padding:26px 24px;display:flex;flex-direction:column;border-radius:24px;">
           <div style="display:flex;align-items:center;justify-content:space-between;">
-            <span style="font-family:'Sora',sans-serif;font-weight:300;font-size:20px;color:#7b90bf;">01</span>
+            <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:300;font-size:20px;color:#7b90bf;">01</span>
             <span class="chip" style="height:26px;padding:0 10px;font-size:12.5px;background:#e9eff9;color:#3a5a99;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg>Lower</span>
           </div>
-          <div style="font-family:'Sora',sans-serif;font-size:19px;line-height:1.3;letter-spacing:-.015em;margin-top:20px;">Time per enquiry</div>
+          <div style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:19px;line-height:1.3;letter-spacing:-.015em;margin-top:20px;">Time per enquiry</div>
           <div style="font-size:15px;line-height:1.5;color:#5f6778;margin-top:8px;">Baseline: about 30 minutes of retyping and checking</div>
         </div>
       
         <div class="card" style="padding:26px 24px;display:flex;flex-direction:column;border-radius:24px;">
           <div style="display:flex;align-items:center;justify-content:space-between;">
-            <span style="font-family:'Sora',sans-serif;font-weight:300;font-size:20px;color:#7b90bf;">02</span>
+            <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:300;font-size:20px;color:#7b90bf;">02</span>
             <span class="chip" style="height:26px;padding:0 10px;font-size:12.5px;background:#e9eff9;color:#3a5a99;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg>Lower</span>
           </div>
-          <div style="font-family:'Sora',sans-serif;font-size:19px;line-height:1.3;letter-spacing:-.015em;margin-top:20px;">Enquiry to quote time</div>
+          <div style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:19px;line-height:1.3;letter-spacing:-.015em;margin-top:20px;">Enquiry to quote time</div>
           <div style="font-size:15px;line-height:1.5;color:#5f6778;margin-top:8px;">How fast a quote goes back to the customer</div>
         </div>
       
         <div class="card" style="padding:26px 24px;display:flex;flex-direction:column;border-radius:24px;">
           <div style="display:flex;align-items:center;justify-content:space-between;">
-            <span style="font-family:'Sora',sans-serif;font-weight:300;font-size:20px;color:#7b90bf;">03</span>
+            <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:300;font-size:20px;color:#7b90bf;">03</span>
             <span class="chip" style="height:26px;padding:0 10px;font-size:12.5px;background:#e9eff9;color:#3a5a99;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg>Lower</span>
           </div>
-          <div style="font-family:'Sora',sans-serif;font-size:19px;line-height:1.3;letter-spacing:-.015em;margin-top:20px;">Extraction correction rate</div>
+          <div style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:19px;line-height:1.3;letter-spacing:-.015em;margin-top:20px;">Extraction correction rate</div>
           <div style="font-size:15px;line-height:1.5;color:#5f6778;margin-top:8px;">How often AI-filled fields need fixing</div>
         </div>
       
         <div class="card" style="padding:26px 24px;display:flex;flex-direction:column;border-radius:24px;">
           <div style="display:flex;align-items:center;justify-content:space-between;">
-            <span style="font-family:'Sora',sans-serif;font-weight:300;font-size:20px;color:#7b90bf;">04</span>
+            <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:300;font-size:20px;color:#7b90bf;">04</span>
             <span class="chip" style="height:26px;padding:0 10px;font-size:12.5px;background:#e9eff9;color:#3a5a99;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg>Lower</span>
           </div>
-          <div style="font-family:'Sora',sans-serif;font-size:19px;line-height:1.3;letter-spacing:-.015em;margin-top:20px;">Status requests per shipment</div>
+          <div style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:19px;line-height:1.3;letter-spacing:-.015em;margin-top:20px;">Status requests per shipment</div>
           <div style="font-size:15px;line-height:1.5;color:#5f6778;margin-top:8px;">Calls and emails asking where a shipment is</div>
         </div>
       
         <div class="card" style="padding:26px 24px;display:flex;flex-direction:column;border-radius:24px;">
           <div style="display:flex;align-items:center;justify-content:space-between;">
-            <span style="font-family:'Sora',sans-serif;font-weight:300;font-size:20px;color:#7b90bf;">05</span>
+            <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:300;font-size:20px;color:#7b90bf;">05</span>
             <span class="chip" style="height:26px;padding:0 10px;font-size:12.5px;background:#e3f3ef;color:#2f7a68;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>Higher</span>
           </div>
-          <div style="font-family:'Sora',sans-serif;font-size:19px;line-height:1.3;letter-spacing:-.015em;margin-top:20px;">Tasks with a clear owner</div>
+          <div style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:19px;line-height:1.3;letter-spacing:-.015em;margin-top:20px;">Tasks with a clear owner</div>
           <div style="font-size:15px;line-height:1.5;color:#5f6778;margin-top:8px;">Share of work assigned in the system</div>
         </div>
       
@@ -917,7 +916,7 @@ a{color:#4f6fae}a:hover{color:#355594}
           <div style="border-radius:18px;overflow:hidden;border:1px solid #e3e5ea;background:#ffffff;">
             <img src="media/137f1aa9b42d9b552b51514cf8740ab1.jpg" alt="Email details panel with enquiry details extracted from the email" style="width:100%;height:auto;aspect-ratio:1100/1380;object-fit:cover;object-position:top center;">
           </div>
-          <div style="font-family:'Sora',sans-serif;font-weight:300;font-size:15px;color:#6f7f9f;margin-top:28px;">01</div>
+          <div style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:300;font-size:15px;color:#6f7f9f;margin-top:28px;">01</div>
           <div style="font-size:18px;font-weight:600;line-height:1.35;margin-top:8px;">AI reads the enquiry email</div>
           <div class="body" style="margin-top:8px;font-size:15.5px;">Route, cargo, weight and size, pulled out on arrival.</div>
         </div>
@@ -926,7 +925,7 @@ a{color:#4f6fae}a:hover{color:#355594}
           <div style="border-radius:18px;overflow:hidden;border:1px solid #e3e5ea;background:#ffffff;">
             <img src="media/d7057bac707de88604c1733c746d854a.jpg" alt="Workspace step 2: operation staff selected and clearance date added" style="width:100%;height:auto;aspect-ratio:1100/1380;object-fit:cover;object-position:top center;">
           </div>
-          <div style="font-family:'Sora',sans-serif;font-weight:300;font-size:15px;color:#6f7f9f;margin-top:28px;">02</div>
+          <div style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:300;font-size:15px;color:#6f7f9f;margin-top:28px;">02</div>
           <div style="font-size:18px;font-weight:600;line-height:1.35;margin-top:8px;">Assign it and set the date</div>
           <div class="body" style="margin-top:8px;font-size:15.5px;">An owner opens the enquiry; the date makes it a job.</div>
         </div>
@@ -935,7 +934,7 @@ a{color:#4f6fae}a:hover{color:#355594}
           <div style="border-radius:18px;overflow:hidden;border:1px solid #e3e5ea;background:#ffffff;">
             <img src="media/83aa51cb8d28ccfab4ff5a1ec1bfda9d.jpg" alt="Workspace step 3: two PDFs being read by the AI" style="width:100%;height:auto;aspect-ratio:1100/1380;object-fit:cover;object-position:top center;">
           </div>
-          <div style="font-family:'Sora',sans-serif;font-weight:300;font-size:15px;color:#6f7f9f;margin-top:28px;">03</div>
+          <div style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:300;font-size:15px;color:#6f7f9f;margin-top:28px;">03</div>
           <div style="font-size:18px;font-weight:600;line-height:1.35;margin-top:8px;">AI reads the documents</div>
           <div class="body" style="margin-top:8px;font-size:15.5px;">Invoice and packing list, read in seconds.</div>
         </div>
@@ -944,7 +943,7 @@ a{color:#4f6fae}a:hover{color:#355594}
           <div style="border-radius:18px;overflow:hidden;border:1px solid #e3e5ea;background:#ffffff;">
             <img src="media/067117ec07db76cf7ef0e5346b9a3f8f.jpg" alt="Extracted job details with sources, and one field flagged to check" style="width:100%;height:auto;aspect-ratio:1100/1380;object-fit:cover;object-position:top center;">
           </div>
-          <div style="font-family:'Sora',sans-serif;font-weight:300;font-size:15px;color:#6f7f9f;margin-top:28px;">04</div>
+          <div style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:300;font-size:15px;color:#6f7f9f;margin-top:28px;">04</div>
           <div style="font-size:18px;font-weight:600;line-height:1.35;margin-top:8px;">Review what it flagged</div>
           <div class="body" style="margin-top:8px;font-size:15.5px;">10 of 11 details filled, one marked to check.</div>
         </div>
@@ -995,7 +994,7 @@ a{color:#4f6fae}a:hover{color:#355594}
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;margin-top:56px;">
         <div class="card" style="padding:32px 32px 30px;display:flex;flex-direction:column;box-shadow:0 24px 48px -32px rgba(40,60,100,.25);">
-          <div style="display:flex;align-items:flex-start;font-family:'Sora',sans-serif;font-weight:400;letter-spacing:-.04em;line-height:1;color:#2b3140;"><span style="font-size:clamp(56px,6vw,76px);">80</span><span style="font-size:28px;margin-top:8px;color:#5f7fbf;">%</span></div>
+          <div style="display:flex;align-items:flex-start;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:400;letter-spacing:-.04em;line-height:1;color:#2b3140;"><span style="font-size:clamp(56px,6vw,76px);">80</span><span style="font-size:28px;margin-top:8px;color:#5f7fbf;">%</span></div>
           <div style="font-size:18px;font-weight:600;margin-top:20px;">Less time on documentation</div>
           <div class="body" style="margin-top:6px;font-size:15.5px;">From 30 minutes to 6 minutes on average, now that AI reads the documents.</div>
           <div style="display:flex;flex-direction:column;gap:8px;margin-top:22px;">
@@ -1004,7 +1003,7 @@ a{color:#4f6fae}a:hover{color:#355594}
             </div>
         </div>
         <div class="card" style="padding:32px 32px 30px;display:flex;flex-direction:column;box-shadow:0 24px 48px -32px rgba(40,60,100,.25);">
-          <div style="display:flex;align-items:flex-start;font-family:'Sora',sans-serif;font-weight:400;letter-spacing:-.04em;line-height:1;color:#2b3140;"><span style="font-size:clamp(56px,6vw,76px);">80</span><span style="font-size:28px;margin-top:8px;color:#5f7fbf;">%</span></div>
+          <div style="display:flex;align-items:flex-start;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:400;letter-spacing:-.04em;line-height:1;color:#2b3140;"><span style="font-size:clamp(56px,6vw,76px);">80</span><span style="font-size:28px;margin-top:8px;color:#5f7fbf;">%</span></div>
           <div style="font-size:18px;font-weight:600;margin-top:20px;">Fewer manual calls and follow-ups</div>
           <div class="body" style="margin-top:6px;font-size:15.5px;">From 10 calls per client to 2 on average, because status is on the board.</div>
           <div style="display:flex;flex-direction:column;gap:8px;margin-top:22px;">
@@ -1013,13 +1012,13 @@ a{color:#4f6fae}a:hover{color:#355594}
             </div>
         </div>
         <div class="card" style="padding:32px 32px 30px;display:flex;flex-direction:column;box-shadow:0 24px 48px -32px rgba(40,60,100,.25);">
-          <div style="display:flex;align-items:flex-start;font-family:'Sora',sans-serif;font-weight:400;letter-spacing:-.04em;line-height:1;color:#2b3140;"><span style="font-size:clamp(56px,6vw,76px);">+34</span><span style="font-size:28px;margin-top:8px;color:#5f7fbf;">%</span></div>
+          <div style="display:flex;align-items:flex-start;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:400;letter-spacing:-.04em;line-height:1;color:#2b3140;"><span style="font-size:clamp(56px,6vw,76px);">+34</span><span style="font-size:28px;margin-top:8px;color:#5f7fbf;">%</span></div>
           <div style="font-size:18px;font-weight:600;margin-top:20px;">Client retention</div>
           <div class="body" style="margin-top:6px;font-size:15.5px;">More clients stayed on after the platform launched.</div>
           
         </div>
         <div class="card" style="padding:32px 32px 30px;display:flex;flex-direction:column;box-shadow:0 24px 48px -32px rgba(40,60,100,.25);">
-          <div style="display:flex;align-items:flex-start;font-family:'Sora',sans-serif;font-weight:400;letter-spacing:-.04em;line-height:1;color:#2b3140;"><span style="font-size:clamp(56px,6vw,76px);">4</span><span style="font-size:28px;margin-top:8px;color:#5f7fbf;"></span></div>
+          <div style="display:flex;align-items:flex-start;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:400;letter-spacing:-.04em;line-height:1;color:#2b3140;"><span style="font-size:clamp(56px,6vw,76px);">4</span><span style="font-size:28px;margin-top:8px;color:#5f7fbf;"></span></div>
           <div style="font-size:18px;font-weight:600;margin-top:20px;">New clients onboarded</div>
           <div class="body" style="margin-top:6px;font-size:15.5px;">Signed in the first 3 weeks after launch.</div>
           
@@ -1064,25 +1063,25 @@ a{color:#4f6fae}a:hover{color:#355594}
                   <div>
                     <div style="height:52px;border-radius:14px;background:#355594;"></div>
                     <div style="font-size:13px;font-weight:600;margin-top:8px;">Brand navy</div>
-                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:'Roboto',sans-serif;">#355594</div>
+                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;">#355594</div>
                   </div>
                 
                   <div>
                     <div style="height:52px;border-radius:14px;background:#466CB6;"></div>
                     <div style="font-size:13px;font-weight:600;margin-top:8px;">Action</div>
-                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:'Roboto',sans-serif;">#466CB6</div>
+                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;">#466CB6</div>
                   </div>
                 
                   <div>
                     <div style="height:52px;border-radius:14px;background:#E6F3FE;box-shadow:inset 0 0 0 1px #dfe3ea;"></div>
                     <div style="font-size:13px;font-weight:600;margin-top:8px;">Canvas</div>
-                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:'Roboto',sans-serif;">#E6F3FE</div>
+                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;">#E6F3FE</div>
                   </div>
                 
                   <div>
                     <div style="height:52px;border-radius:14px;background:#E9F5FF;box-shadow:inset 0 0 0 1px #dfe3ea;"></div>
                     <div style="font-size:13px;font-weight:600;margin-top:8px;">Selected</div>
-                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:'Roboto',sans-serif;">#E9F5FF</div>
+                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;">#E9F5FF</div>
                   </div>
                 
               </div>
@@ -1095,25 +1094,25 @@ a{color:#4f6fae}a:hover{color:#355594}
                   <div>
                     <div style="height:52px;border-radius:14px;background:#FFCD07;"></div>
                     <div style="font-size:13px;font-weight:600;margin-top:8px;">Intake</div>
-                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:'Roboto',sans-serif;">#FFCD07</div>
+                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;">#FFCD07</div>
                   </div>
                 
                   <div>
                     <div style="height:52px;border-radius:14px;background:#FF40AC;"></div>
                     <div style="font-size:13px;font-weight:600;margin-top:8px;">Verification</div>
-                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:'Roboto',sans-serif;">#FF40AC</div>
+                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;">#FF40AC</div>
                   </div>
                 
                   <div>
                     <div style="height:52px;border-radius:14px;background:#07A8DD;"></div>
                     <div style="font-size:13px;font-weight:600;margin-top:8px;">In transit</div>
-                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:'Roboto',sans-serif;">#07A8DD</div>
+                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;">#07A8DD</div>
                   </div>
                 
                   <div>
                     <div style="height:52px;border-radius:14px;background:#00844D;"></div>
                     <div style="font-size:13px;font-weight:600;margin-top:8px;">Completed</div>
-                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:'Roboto',sans-serif;">#00844D</div>
+                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;">#00844D</div>
                   </div>
                 
               </div>
@@ -1126,25 +1125,25 @@ a{color:#4f6fae}a:hover{color:#355594}
                   <div>
                     <div style="height:52px;border-radius:14px;background:#B04A4A;"></div>
                     <div style="font-size:13px;font-weight:600;margin-top:8px;">High</div>
-                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:'Roboto',sans-serif;">#B04A4A</div>
+                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;">#B04A4A</div>
                   </div>
                 
                   <div>
                     <div style="height:52px;border-radius:14px;background:#C3BB5D;"></div>
                     <div style="font-size:13px;font-weight:600;margin-top:8px;">Medium</div>
-                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:'Roboto',sans-serif;">#C3BB5D</div>
+                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;">#C3BB5D</div>
                   </div>
                 
                   <div>
                     <div style="height:52px;border-radius:14px;background:#83C35D;"></div>
                     <div style="font-size:13px;font-weight:600;margin-top:8px;">Low</div>
-                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:'Roboto',sans-serif;">#83C35D</div>
+                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;">#83C35D</div>
                   </div>
                 
                   <div>
                     <div style="height:52px;border-radius:14px;background:#E00C0C;"></div>
                     <div style="font-size:13px;font-weight:600;margin-top:8px;">Error</div>
-                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:'Roboto',sans-serif;">#E00C0C</div>
+                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;">#E00C0C</div>
                   </div>
                 
               </div>
@@ -1157,25 +1156,25 @@ a{color:#4f6fae}a:hover{color:#355594}
                   <div>
                     <div style="height:52px;border-radius:14px;background:#4C4C4C;"></div>
                     <div style="font-size:13px;font-weight:600;margin-top:8px;">Primary</div>
-                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:'Roboto',sans-serif;">#4C4C4C</div>
+                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;">#4C4C4C</div>
                   </div>
                 
                   <div>
                     <div style="height:52px;border-radius:14px;background:#676767;"></div>
                     <div style="font-size:13px;font-weight:600;margin-top:8px;">Secondary</div>
-                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:'Roboto',sans-serif;">#676767</div>
+                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;">#676767</div>
                   </div>
                 
                   <div>
                     <div style="height:52px;border-radius:14px;background:#466CB6;"></div>
                     <div style="font-size:13px;font-weight:600;margin-top:8px;">Data</div>
-                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:'Roboto',sans-serif;">#466CB6</div>
+                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;">#466CB6</div>
                   </div>
                 
                   <div>
                     <div style="height:52px;border-radius:14px;background:#B0B2BE;"></div>
                     <div style="font-size:13px;font-weight:600;margin-top:8px;">Disabled</div>
-                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:'Roboto',sans-serif;">#B0B2BE</div>
+                    <div style="font-size:12px;color:#5f6778;margin-top:2px;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;">#B0B2BE</div>
                   </div>
                 
               </div>
@@ -1187,37 +1186,37 @@ a{color:#4f6fae}a:hover{color:#355594}
       <div style="display:flex;flex-direction:column;gap:20px;">
         <div class="card" style="padding:32px 36px;">
           <div class="ey" style="font-size:12px;">Type · Roboto</div>
-          <div style="margin-top:14px;font-family:'Roboto',sans-serif;color:#4c4c4c;">
+          <div style="margin-top:14px;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;color:#4c4c4c;">
             
               <div style="display:flex;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid #eceef2;">
-                <span style="flex:1;min-width:0;font-family:'Roboto',sans-serif;color:#4c4c4c;font-size:26px;line-height:32px;font-weight:500;">Operational Board</span>
-                <span style="flex:none;font-family:'Manrope',sans-serif;font-size:13px;color:#5f6778;">H1 · 26/32</span>
+                <span style="flex:1;min-width:0;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;color:#4c4c4c;font-size:26px;line-height:32px;font-weight:500;">Operational Board</span>
+                <span style="flex:none;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:13px;color:#5f6778;">H1 · 26/32</span>
               </div>
             
               <div style="display:flex;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid #eceef2;">
-                <span style="flex:1;min-width:0;font-family:'Roboto',sans-serif;color:#4c4c4c;font-size:20px;line-height:28px;font-weight:500;">Unassigned Mails</span>
-                <span style="flex:none;font-family:'Manrope',sans-serif;font-size:13px;color:#5f6778;">H2 · 20/28</span>
+                <span style="flex:1;min-width:0;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;color:#4c4c4c;font-size:20px;line-height:28px;font-weight:500;">Unassigned Mails</span>
+                <span style="flex:none;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:13px;color:#5f6778;">H2 · 20/28</span>
               </div>
             
               <div style="display:flex;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid #eceef2;">
-                <span style="flex:1;min-width:0;font-family:'Roboto',sans-serif;color:#4c4c4c;font-size:16px;line-height:24px;">Fastlog Corp</span>
-                <span style="flex:none;font-family:'Manrope',sans-serif;font-size:13px;color:#5f6778;">Body large · 16/24</span>
+                <span style="flex:1;min-width:0;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;color:#4c4c4c;font-size:16px;line-height:24px;">Fastlog Corp</span>
+                <span style="flex:none;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:13px;color:#5f6778;">Body large · 16/24</span>
               </div>
             
               <div style="display:flex;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid #eceef2;">
-                <span style="flex:1;min-width:0;font-family:'Roboto',sans-serif;color:#4c4c4c;font-size:15px;line-height:20px;font-weight:500;letter-spacing:.2px;color:#466cb6;">ENQA-26-8006</span>
-                <span style="flex:none;font-family:'Manrope',sans-serif;font-size:13px;color:#5f6778;">Data · 15/20</span>
+                <span style="flex:1;min-width:0;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;color:#4c4c4c;font-size:15px;line-height:20px;font-weight:500;letter-spacing:.2px;color:#466cb6;">ENQA-26-8006</span>
+                <span style="flex:none;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:13px;color:#5f6778;">Data · 15/20</span>
               </div>
             
               <div style="display:flex;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid #eceef2;">
-                <span style="flex:1;min-width:0;font-family:'Roboto',sans-serif;color:#4c4c4c;font-size:11px;line-height:14px;font-weight:500;letter-spacing:.3px;">INTAKE</span>
-                <span style="flex:none;font-family:'Manrope',sans-serif;font-size:13px;color:#5f6778;">Caption · 11/14</span>
+                <span style="flex:1;min-width:0;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;color:#4c4c4c;font-size:11px;line-height:14px;font-weight:500;letter-spacing:.3px;">INTAKE</span>
+                <span style="flex:none;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:13px;color:#5f6778;">Caption · 11/14</span>
               </div>
             
           </div>
         </div>
 
-        <div class="card" style="padding:32px 36px;font-family:'Roboto',sans-serif;">
+        <div class="card" style="padding:32px 36px;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;">
           <div class="ey" style="font-size:12px;">Components</div>
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px;">
             <span style="display:inline-flex;align-items:center;height:44px;padding:0 24px;border-radius:999px;background:#355594;color:#ffffff;font-size:15px;font-weight:500;">Convert to job</span>

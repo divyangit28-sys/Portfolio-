@@ -1,23 +1,23 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><style>body{font-family:Roboto, system-ui, -apple-system, Arial, sans-serif}button,input,select,textarea{font-family:inherit}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>F16s design system: Components · Divyangi Tiwari</title>
 <meta name="author" content="Divyangi Tiwari">
 <link rel="icon" href="../../avatar.png">
 
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Sora:wght@300;400;500;600&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&amp;display=swap">
 <style>
 body{margin:0}
 *{box-sizing:border-box}
-.ey{font-family:'Manrope',sans-serif;font-weight:600;font-size:16px;line-height:1;letter-spacing:.18em;text-transform:uppercase;color:#6f788b;}
+.ey{font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:600;font-size:16px;line-height:1;letter-spacing:.18em;text-transform:uppercase;color:#6f788b;}
 .card{background:#ffffff;border:1px solid #e6e8ed;border-radius:28px;padding:40px 44px;}
-.lbl{font-family:'Manrope',sans-serif;font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#8a93a6;}
+.lbl{font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#8a93a6;}
 .note{font-size:15px;line-height:1.5;color:#6f788b;}
-.sub{font-family:'Sora',sans-serif;font-weight:400;font-size:24px;letter-spacing:-.4px;}
-.r{font-family:'Roboto',sans-serif;}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;font-family:'Roboto',sans-serif;font-weight:500;font-size:14px;letter-spacing:.2px;border:1.5px solid transparent;white-space:nowrap;}
+.sub{font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:400;font-size:24px;letter-spacing:-.4px;}
+.r{font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:500;font-size:14px;letter-spacing:.2px;border:1.5px solid transparent;white-space:nowrap;}
 .bp{background:#466cb6;color:#ffffff;}
 .bo{background:#ffffff;color:#355594;border-color:#6d8fd6;}
 .bs{background:#f0f7fd;color:#355594;}
@@ -26,26 +26,26 @@ body{margin:0}
 .spin-n{width:16px;height:16px;border-radius:50%;border:2px solid #c9d6ea;border-top-color:#355594;}
 .mx{display:grid;grid-template-columns:120px repeat(6,minmax(0,1fr));gap:12px;align-items:center;padding:14px 0;border-top:1px solid #eceef2;}
 .mx .c{display:flex;justify-content:center;}
-.flabel{font-family:'Roboto',sans-serif;font-size:13px;font-weight:500;color:#4c4c4c;margin-bottom:8px;}
-.field{display:flex;align-items:center;gap:10px;height:48px;padding:0 18px;border-radius:999px;border:1.5px solid #6d8fd6;background:#ffffff;font-family:'Roboto',sans-serif;font-size:16px;color:#4c4c4c;}
-.help{font-family:'Roboto',sans-serif;font-size:12px;line-height:16px;color:#656879;margin-top:6px;display:flex;align-items:center;gap:6px;padding-left:18px;}
-.badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:6px;font-family:'Roboto',sans-serif;font-weight:500;font-size:13px;}
-.th{font-family:'Roboto',sans-serif;font-size:12px;font-weight:500;color:#656879;letter-spacing:.2px;}
-.tr{display:grid;grid-template-columns:44px 150px 150px 120px 130px 140px minmax(0,1fr);align-items:center;height:52px;padding:0 16px;font-family:'Roboto',sans-serif;font-size:14px;color:#4c4c4c;border-top:1px solid #edf1f7;}
+.flabel{font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:13px;font-weight:500;color:#4c4c4c;margin-bottom:8px;}
+.field{display:flex;align-items:center;gap:10px;height:48px;padding:0 18px;border-radius:999px;border:1.5px solid #6d8fd6;background:#ffffff;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:16px;color:#4c4c4c;}
+.help{font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:12px;line-height:16px;color:#656879;margin-top:6px;display:flex;align-items:center;gap:6px;padding-left:18px;}
+.badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:6px;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:500;font-size:13px;}
+.th{font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:12px;font-weight:500;color:#656879;letter-spacing:.2px;}
+.tr{display:grid;grid-template-columns:44px 150px 150px 120px 130px 140px minmax(0,1fr);align-items:center;height:52px;padding:0 16px;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:14px;color:#4c4c4c;border-top:1px solid #edf1f7;}
 .cb{width:18px;height:18px;border-radius:4px;border:1.5px solid #6d8fd6;background:#ffffff;display:inline-flex;align-items:center;justify-content:center;}
 .cb.on{background:#466cb6;border-color:#466cb6;}
 .rd{width:20px;height:20px;border-radius:50%;border:1.5px solid #6d8fd6;background:#ffffff;display:inline-flex;align-items:center;justify-content:center;}
-.alert{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:12px;font-family:'Roboto',sans-serif;font-size:14px;color:#1f1f1f;}
+.alert{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:12px;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:14px;color:#1f1f1f;}
 .srow{display:grid;grid-template-columns:170px minmax(0,1fr) minmax(0,1fr);gap:24px;padding:16px 0;border-top:1px solid #eceef2;font-size:15px;line-height:1.5;}
 .srow .k{font-weight:600;}
 .srow .v{color:#5f6778;}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"><style>
+<style>
 /* shared case-study header: the portfolio's top bar, with the way back, the project and its sections */
 .dt-nav{--dt-ink:#3E3C46;--dt-muted:#6E6A78;--dt-line:#E6E4EA;--dt-lav:#E9DAF1;--dt-lav-ink:#745290;
   position:sticky;top:env(safe-area-inset-top,0px);z-index:60;background:rgba(255,255,255,.97);
   -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--dt-line);
-  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--dt-ink);
+  font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;color:var(--dt-ink);
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-sizing:border-box;text-align:left}
 .dt-nav *{box-sizing:border-box}
 .dt-nav-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:14px;height:60px}
@@ -73,7 +73,7 @@ body{margin:0}
 <div class="pf-board">
 
 
-<div style="width:1400px;height:4560px;box-sizing:border-box;padding:72px 120px;display:flex;flex-direction:column;background:#f3f4f6;font-family:'Manrope',sans-serif;color:#2b3140;">
+<div style="width:1400px;height:4560px;box-sizing:border-box;padding:72px 120px;display:flex;flex-direction:column;background:#f3f4f6;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;color:#2b3140;">
 
   <!-- top bar -->
   <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:28px;border-bottom:1px solid #e3e5ea;">
@@ -84,7 +84,7 @@ body{margin:0}
   </div>
 
   <div class="ey" style="margin-top:96px;">08 — Design system · Components</div>
-  <h2 style="margin:28px 0 0;max-width:1000px;font-family:'Sora',sans-serif;font-weight:400;font-size:72px;line-height:1.06;letter-spacing:-2.6px;">Components and their states</h2>
+  <h2 style="margin:28px 0 0;max-width:1000px;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:400;font-size:72px;line-height:1.06;letter-spacing:-2.6px;">Components and their states</h2>
   <p style="margin:28px 0 0;max-width:860px;font-size:24px;line-height:1.55;color:#5f6778;">Reusable parts of the product, each shown in the states people meet while they work.</p>
 
   <!-- buttons -->
@@ -339,7 +339,7 @@ body{margin:0}
       <div style="padding-top:8px;">
         <div class="lbl" style="margin-bottom:14px;">Tooltip</div>
         <div class="r" style="display:inline-block;position:relative;background:#2b3140;color:#ffffff;font-size:13px;line-height:18px;padding:8px 12px;border-radius:12px;max-width:240px;">Assign someone to make this a new enquiry.<span style="position:absolute;left:24px;bottom:-5px;width:10px;height:10px;background:#2b3140;transform:rotate(45deg);"></span></div>
-        <div style="margin-top:14px;margin-left:14px;width:32px;height:32px;border-radius:50%;border:1.5px solid #6d8fd6;display:flex;align-items:center;justify-content:center;color:#355594;font-family:'Roboto';font-weight:500;">i</div>
+        <div style="margin-top:14px;margin-left:14px;width:32px;height:32px;border-radius:50%;border:1.5px solid #6d8fd6;display:flex;align-items:center;justify-content:center;color:#355594;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:500;">i</div>
       </div>
       <div>
         <div class="lbl" style="margin-bottom:14px;">Alerts</div>
@@ -367,9 +367,9 @@ body{margin:0}
         </div>
         <div class="lbl" style="margin:24px 0 14px;">Urgency tags</div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <span style="display:inline-flex;align-items:center;gap:8px;padding:4px 4px 4px 12px;border-radius:999px;background:#f9cccf;font-family:'Roboto';font-size:13px;color:#4c4c4c;">Fastlog Corp<span class="badge" style="height:20px;font-size:11px;background:#b04a4a;color:#ffffff;border-radius:999px;">High</span></span>
-          <span style="display:inline-flex;align-items:center;gap:8px;padding:4px 4px 4px 12px;border-radius:999px;background:#f9f8ca;font-family:'Roboto';font-size:13px;color:#4c4c4c;">Northwind<span class="badge" style="height:20px;font-size:11px;background:#c3bb5d;color:#1f1f1f;border-radius:999px;">Medium</span></span>
-          <span style="display:inline-flex;align-items:center;gap:8px;padding:4px 4px 4px 12px;border-radius:999px;background:#e0fac2;font-family:'Roboto';font-size:13px;color:#4c4c4c;">XYZcorp<span class="badge" style="height:20px;font-size:11px;background:#83c35d;color:#1f1f1f;border-radius:999px;">Low</span></span>
+          <span style="display:inline-flex;align-items:center;gap:8px;padding:4px 4px 4px 12px;border-radius:999px;background:#f9cccf;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:13px;color:#4c4c4c;">Fastlog Corp<span class="badge" style="height:20px;font-size:11px;background:#b04a4a;color:#ffffff;border-radius:999px;">High</span></span>
+          <span style="display:inline-flex;align-items:center;gap:8px;padding:4px 4px 4px 12px;border-radius:999px;background:#f9f8ca;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:13px;color:#4c4c4c;">Northwind<span class="badge" style="height:20px;font-size:11px;background:#c3bb5d;color:#1f1f1f;border-radius:999px;">Medium</span></span>
+          <span style="display:inline-flex;align-items:center;gap:8px;padding:4px 4px 4px 12px;border-radius:999px;background:#e0fac2;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:13px;color:#4c4c4c;">XYZcorp<span class="badge" style="height:20px;font-size:11px;background:#83c35d;color:#1f1f1f;border-radius:999px;">Low</span></span>
         </div>
       </div>
       <div>
