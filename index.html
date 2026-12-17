@@ -17,7 +17,7 @@
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&amp;display=swap">
 <style>
 /* Layout: a white-and-grey lab bench. Sticky nav, a liquid glass-cell hero, then rooms of the lab stacked down the page, each opened by a graduated ruler like a flask's markings. */
 /* A deliberately light, single-theme look: white, soft grey and one pale lavender. */
@@ -25,9 +25,9 @@
   color-scheme:light;
   --bg:#FFFFFF; --paper:#FFFFFF; --ink:#3E3C46; --muted:#6E6A78; --line:#E6E4EA;
   --lav-soft:#E9DAF1; --lav:#D3B9E6; --lav-mid:#B394CF; --lav-ink:#745290; --silver:#C9C8D0; --beige:#F7F4E9; --beige-deep:#EDE7D3; --ivory:#FFFEF4; --hero:#FAF6EC; --grid:rgba(211,185,230,.30);
-  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --mono:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; /* small labels now share the sans face */
-  --hand:"Caveat","Bradley Hand","Segoe Print",cursive;
+  --sans:Roboto, system-ui, -apple-system, Arial, sans-serif;
+  --mono:Roboto, system-ui, -apple-system, Arial, sans-serif; /* small labels now share the sans face */
+  --hand:Roboto, system-ui, -apple-system, Arial, sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -62,7 +62,7 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 .hero .eyebrow{color:var(--lav-ink);display:flex;gap:10px;align-items:center}
 .hero .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lav-mid);box-shadow:0 0 0 4px var(--lav-soft)}
 .hero h1{font-size:clamp(50px,9.2vw,128px);font-weight:700;letter-spacing:-.05em;line-height:.98;margin-top:22px}
-.tagline{font-size:clamp(22px,2.6vw,32px);font-weight:500;letter-spacing:-.025em;line-height:1.3;max-width:27ch;margin:20px 0 0;color:var(--ink);text-wrap:balance}
+.tagline{font-size:clamp(22px,2.6vw,32px);font-weight:500;letter-spacing:-.025em;line-height:1.3;max-width:29ch;margin:20px 0 0;color:var(--ink);text-wrap:balance}
 .tagline span{color:var(--lav-ink)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:99px;font:600 15px var(--sans);text-decoration:none;border:1px solid #D8C3E8;background:var(--lav-soft);color:var(--ink);cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
@@ -78,7 +78,7 @@ section.room.beige{background:linear-gradient(180deg,var(--bg) 0%,var(--beige) 2
 .head .mono{color:var(--lav-ink)}
 .head h2{font-size:clamp(36px,5vw,60px);font-weight:700;letter-spacing:-.04em;margin-top:12px}
 .head h2 em{font-style:normal;color:#9B76B9}
-.head p{margin:0;color:var(--muted);max-width:52ch}
+.head p{margin:0;color:var(--muted);max-width:55ch}
 
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
@@ -86,7 +86,7 @@ section.room.beige{background:linear-gradient(180deg,var(--bg) 0%,var(--beige) 2
 .portrait canvas{position:absolute;inset:0;width:100%;height:100%}
 .portrait .silver{position:relative;font-size:clamp(70px,10vw,120px);font-weight:700;letter-spacing:-.05em;line-height:1}
 .portrait small{position:absolute;bottom:7%;font:500 11px var(--mono);letter-spacing:.12em;color:var(--lav-ink);background:var(--paper);padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
-.bio p{font-size:18px;margin:0 0 18px;max-width:60ch}
+.bio p{font-size:18px;margin:0 0 18px;max-width:64ch}
 .bio p:first-child{font-size:clamp(22px,2.4vw,28px);font-weight:600;letter-spacing:-.025em;line-height:1.3}
 .sheet{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--beige-deep);border-radius:14px;overflow:hidden;background:var(--beige)}
 .sheet > div{padding:18px 20px;border-top:1px solid var(--beige-deep)}
@@ -103,7 +103,7 @@ section.room.beige{background:linear-gradient(180deg,var(--bg) 0%,var(--beige) 2
 .logs .dot{width:13px;height:13px;margin:8px 0 0 12px;border-radius:50%;background:var(--paper);border:2px solid var(--lav-mid);position:relative;z-index:1}
 .logs li.now .dot{background:var(--lav-mid);box-shadow:0 0 0 6px var(--lav-soft)}
 .logs h3{font-size:22px}
-.logs p{margin:6px 0 0;color:var(--muted);max-width:62ch}
+.logs p{margin:6px 0 0;color:var(--muted);max-width:66ch}
 .logs .tag{font:500 11px var(--mono);letter-spacing:.08em;color:var(--lav-ink);text-transform:uppercase}
 
 /* corporate tales */
@@ -174,7 +174,7 @@ section.room.beige{background:linear-gradient(180deg,var(--bg) 0%,var(--beige) 2
 .contact .mono{color:var(--lav-ink)}
 .contact h2{font-size:clamp(34px,4.6vw,56px);font-weight:700;letter-spacing:-.04em;margin-top:12px}
 .contact h2 em{font-style:normal;color:#9B76B9}
-.contact p{color:var(--muted);font-size:17px;margin:14px 0 0;max-width:46ch}
+.contact p{color:var(--muted);font-size:17px;margin:14px 0 0;max-width:49ch}
 .back{display:inline-flex;align-items:center;gap:6px;margin-bottom:36px;padding:7px 14px;border:1px solid var(--line);border-radius:99px;font:500 14px var(--sans);color:var(--muted);text-decoration:none;transition:background .2s,color .2s}
 .back:hover{background:var(--lav-soft);color:var(--ink)}
 .ctas.after{margin-top:48px}
@@ -185,7 +185,7 @@ a.inl{color:var(--lav-ink);text-underline-offset:3px}
 .mail button{font:600 13px var(--sans);padding:8px 14px;border-radius:99px;border:1px solid #D8C3E8;background:var(--lav-soft);color:var(--ink);cursor:pointer}
 
 footer{background:linear-gradient(180deg,var(--bg) 0%,var(--beige) 45%);padding-block:72px 48px}
-footer .big{font:600 clamp(30px,4.6vw,54px)/1.1 var(--sans);letter-spacing:-.04em;max-width:18ch}
+footer .big{font:600 clamp(30px,4.6vw,54px)/1.1 var(--sans);letter-spacing:-.04em;max-width:20ch}
 footer .big span{color:#9B76B9}
 footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center;margin-top:36px;color:var(--muted);font-size:14px}
 
@@ -472,7 +472,7 @@ body::before{background:transparent}
 .pjt-tag{margin-left:auto;font:500 12px var(--sans);padding:4px 10px;border-radius:99px;background:var(--lav-soft);color:#5E4176}
 .pjt-tag.b{background:var(--beige);color:#6B6250;border:1px solid var(--beige-deep)}
 .pjt h3{font-size:clamp(21px,2vw,25px);letter-spacing:-.03em;margin-top:4px}
-.pjt p{margin:0;font-size:15px;line-height:1.55;color:var(--muted);max-width:52ch}
+.pjt p{margin:0;font-size:15px;line-height:1.55;color:var(--muted);max-width:55ch}
 .pjt-act{display:flex;align-items:center;gap:10px;margin-top:8px}
 .pjt-act .btn{padding:9px 16px;font-size:14px}
 .pjt-next{flex-basis:min(300px,70vw);justify-content:flex-end;background:transparent;border:1.5px dashed #D8CDE4;box-shadow:none;position:relative;overflow:hidden;isolation:isolate;min-height:clamp(340px,54vh,500px)}
@@ -516,7 +516,7 @@ html.pvw-on,html.pvw-on body{overflow:hidden}
 #blog{position:relative;overflow:hidden}
 #blog > .wrap{position:relative;z-index:1}
 .blog-bg{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px;padding:40px max(24px,6vw);pointer-events:none;user-select:none;
-  font:400 clamp(17px,1.7vw,23px)/1.75 Georgia,"Times New Roman",serif;color:rgba(62,60,70,.045);text-align:justify;hyphens:auto;
+  font:400 clamp(17px,1.7vw,23px)/1.75 Roboto, system-ui, -apple-system, Arial, sans-serif;color:rgba(62,60,70,.045);text-align:justify;hyphens:auto;
   -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.6) 40%,transparent 88%),radial-gradient(ellipse 45% 40% at 50% 62%,transparent 30%,#000 100%);-webkit-mask-composite:source-in;
   mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.6) 40%,transparent 88%),radial-gradient(ellipse 45% 40% at 50% 62%,transparent 30%,#000 100%);mask-composite:intersect}
 .blog-bg p{margin:0;overflow:hidden}
@@ -563,7 +563,7 @@ html.pvw-on,html.pvw-on body{overflow:hidden}
   linear-gradient(180deg,var(--hero) 0%,var(--hero) 74%,var(--bg) 100%)}
 @media (min-width:761px){
   .hero .wrap{align-items:flex-start;text-align:left}
-  .hero h1{max-width:9ch}
+  .hero h1{max-width:10ch}
   .tagline{margin-inline:0}
   .hero .ctas{justify-content:flex-start}
 }
@@ -588,7 +588,7 @@ html.hero-recede .hero > *{transform-origin:50% 42%;transform:perspective(1000px
 .pet-tag{margin:10px 0 0 auto;font:500 12px var(--sans);padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.7);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .pet-bot{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .pet-bot h3{font-size:clamp(20px,1.8vw,24px);letter-spacing:-.03em}
-.pet-bot p{margin:0;font-size:15px;line-height:1.55;color:var(--muted);max-width:34ch}
+.pet-bot p{margin:0;font-size:15px;line-height:1.55;color:var(--muted);max-width:36ch}
 .pet-open{margin-top:8px;padding:9px 16px;font-size:14px;background:rgba(255,255,255,.75);border-color:var(--line)}
 .pet-next .pet-n{color:#CFC8DA}.pet-next .pet-bot p{color:#A29DAD}
 /* hover or focus: the section melts into slow liquid in that project's own colours */
@@ -1681,7 +1681,7 @@ const Cells=(function(){
   }
   function fontsReady(){
     if(!document.fonts)return Promise.resolve();
-    const loads=Promise.all(['700 100px Inter','500 30px Inter'].map(f=>document.fonts.load(f).catch(()=>{})));
+    const loads=Promise.all(['700 100px Roboto','500 30px Roboto'].map(f=>document.fonts.load(f).catch(()=>{})));
     return Promise.race([loads,new Promise(r=>setTimeout(r,350))]);
   }
 
@@ -1703,10 +1703,10 @@ const Cells=(function(){
     tg.putImageData(id,0,0);g.fillStyle=g.createPattern(tc,'repeat');g.fillRect(0,0,CW,CH);
 
     const cx=-x0+W/2,cy=H/2,big=Math.max(40,Math.min(W*.1,H*.15,150));
-    const ink='#3E3C46',sans='Inter, system-ui, -apple-system, sans-serif';
+    const ink='#3E3C46',sans='Roboto, system-ui, -apple-system, sans-serif';
     const ls=v=>{if('letterSpacing' in g)g.letterSpacing=v};
     g.textBaseline='alphabetic';g.textAlign='center';
-    g.fillStyle='#745290';g.font=`500 ${Math.max(10,big*.1)}px Inter, system-ui, sans-serif`;ls('3px');
+    g.fillStyle='#745290';g.font=`500 ${Math.max(10,big*.1)}px Roboto, system-ui, sans-serif`;ls('3px');
     ls('0px');g.fillText('Lab cover Nº 001 · Handle with curiosity',cx,cy-big*1.5);
     ls('0px');g.fillStyle=ink;g.font=`500 ${big*.3}px ${sans}`;
     g.fillText('Welcome to',cx,cy-big*.98);
@@ -1723,7 +1723,7 @@ const Cells=(function(){
     g.strokeStyle='rgba(38,35,45,.3)';g.lineWidth=1;g.beginPath();g.moveTo(cx-big*1.3,cy+big*1.22);g.lineTo(cx+big*1.3,cy+big*1.22);g.stroke();
     g.fillStyle=ink;g.font=`500 ${big*.27}px ${sans}`;
     g.fillText('Godly design, monstrous research.',cx,cy+big*1.68);
-    g.font=`500 ${Math.max(10,big*.09)}px Inter, system-ui, sans-serif`;g.fillStyle='rgba(38,35,45,.6)';
+    g.font=`500 ${Math.max(10,big*.09)}px Roboto, system-ui, sans-serif`;g.fillStyle='rgba(38,35,45,.6)';
     g.textAlign='left';g.fillText('Est. 2026',-x0+28,H-34);
     g.textAlign='right';g.fillText('Experiments in progress',-x0+W-28,H-34);
     return c;

@@ -1,39 +1,39 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><style>body{font-family:Roboto, system-ui, -apple-system, Arial, sans-serif}button,input,select,textarea{font-family:inherit}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>F16s design system: Foundations · Divyangi Tiwari</title>
 <meta name="author" content="Divyangi Tiwari">
 <link rel="icon" href="../../avatar.png">
 
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Sora:wght@300;400;500;600&amp;family=Roboto:wght@400;500;700&amp;family=Inter:wght@400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&amp;display=swap">
 <style>
 body{margin:0}
 *{box-sizing:border-box}
-.ey{font-family:'Manrope',sans-serif;font-weight:600;font-size:16px;line-height:1;letter-spacing:.18em;text-transform:uppercase;color:#6f788b;}
+.ey{font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:600;font-size:16px;line-height:1;letter-spacing:.18em;text-transform:uppercase;color:#6f788b;}
 .card{background:#ffffff;border:1px solid #e6e8ed;border-radius:28px;padding:40px 44px;}
-.lbl{font-family:'Manrope',sans-serif;font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#8a93a6;}
+.lbl{font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#8a93a6;}
 .note{font-size:15px;line-height:1.5;color:#6f788b;}
 .grp{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;padding:22px 0;border-top:1px solid #eceef2;}
 .grp:first-child{border-top:none;padding-top:0;}
 .sw{height:56px;border-radius:14px;}
 .swn{font-size:14px;font-weight:600;margin-top:10px;}
-.swh{font-family:'Roboto',sans-serif;font-size:13px;color:#6f788b;margin-top:2px;}
+.swh{font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:13px;color:#6f788b;margin-top:2px;}
 .trow{display:grid;grid-template-columns:150px 110px 80px minmax(0,1fr) 300px;gap:20px;align-items:center;padding:14px 0;border-top:1px solid #eceef2;font-size:15px;}
-.trow .m{font-family:'Roboto',sans-serif;color:#5f6778;}
-.tok{font-family:'Roboto',sans-serif;font-size:13px;color:#6f788b;margin-top:10px;}
+.trow .m{font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;color:#5f6778;}
+.tok{font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:13px;color:#6f788b;margin-top:10px;}
 .tokn{font-size:15px;font-weight:600;margin-top:12px;}
 .bp{display:grid;grid-template-columns:170px 180px 120px 110px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid #eceef2;font-size:15px;line-height:1.45;align-items:center;}
 .spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;}
 .spec .v{font-size:17px;line-height:1.4;margin-top:6px;color:#2b3140;}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"><style>
+<style>
 /* shared case-study header: the portfolio's top bar, with the way back, the project and its sections */
 .dt-nav{--dt-ink:#3E3C46;--dt-muted:#6E6A78;--dt-line:#E6E4EA;--dt-lav:#E9DAF1;--dt-lav-ink:#745290;
   position:sticky;top:env(safe-area-inset-top,0px);z-index:60;background:rgba(255,255,255,.97);
   -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--dt-line);
-  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--dt-ink);
+  font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;color:var(--dt-ink);
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-sizing:border-box;text-align:left}
 .dt-nav *{box-sizing:border-box}
 .dt-nav-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:14px;height:60px}
@@ -61,7 +61,7 @@ body{margin:0}
 <div class="pf-board">
 
 
-<div style="width:1400px;height:5100px;box-sizing:border-box;padding:72px 120px;display:flex;flex-direction:column;background:#f3f4f6;font-family:'Manrope',sans-serif;color:#2b3140;">
+<div style="width:1400px;height:5100px;box-sizing:border-box;padding:72px 120px;display:flex;flex-direction:column;background:#f3f4f6;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;color:#2b3140;">
 
   <!-- top bar -->
   <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:28px;border-bottom:1px solid #e3e5ea;">
@@ -73,7 +73,7 @@ body{margin:0}
 
   <!-- intro -->
   <div class="ey" style="margin-top:96px;">08 — Design system · Foundations</div>
-  <h2 style="margin:28px 0 0;max-width:1000px;font-family:'Sora',sans-serif;font-weight:400;font-size:72px;line-height:1.06;letter-spacing:-2.6px;">The tokens behind every screen</h2>
+  <h2 style="margin:28px 0 0;max-width:1000px;font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-weight:400;font-size:72px;line-height:1.06;letter-spacing:-2.6px;">The tokens behind every screen</h2>
   <p style="margin:28px 0 0;max-width:860px;font-size:24px;line-height:1.55;color:#5f6778;">Colour, type, spacing, layout and shape for the F16s product and website. Every text colour was checked against its background, and failing source colours were corrected.</p>
 
   <!-- colour -->
@@ -202,12 +202,12 @@ body{margin:0}
   <div class="card" style="margin-top:24px;">
     <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;">
       <div style="background:#f5f8fc;border-radius:20px;padding:24px 28px;display:flex;align-items:center;gap:24px;">
-        <span style="font-family:'Roboto',sans-serif;font-size:56px;line-height:1;color:#355594;">Aa</span>
+        <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:56px;line-height:1;color:#355594;">Aa</span>
         <div><div style="font-size:18px;font-weight:600;">Roboto</div><div class="note">Product and website. Regular 400, Medium 500, Bold 700.</div></div>
       </div>
       <div style="background:#f5f8fc;border-radius:20px;padding:24px 28px;display:flex;align-items:center;gap:24px;">
-        <span style="font-family:'Inter',sans-serif;font-size:56px;line-height:1;color:#656879;">Aa</span>
-        <div><div style="font-size:18px;font-weight:600;">Inter</div><div class="note">Marketing lead paragraphs only. Regular 400.</div></div>
+        <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:56px;line-height:1;color:#656879;">Aa</span>
+        <div><div style="font-size:18px;font-weight:600;">Roboto, lead</div><div class="note">Marketing lead paragraphs. Regular 400.</div></div>
       </div>
     </div>
     <div class="trow lbl" style="margin-top:28px;border-top:none;font-size:12px;"><span>Style</span><span>Size / line</span><span>Weight</span><span>Sample</span><span>Use</span></div>
@@ -216,7 +216,7 @@ body{margin:0}
         <span style="font-weight:600;">Hero (web)</span>
         <span class="m">160 / 160</span>
         <span class="m">400</span>
-        <span style="font-family:'Roboto',sans-serif;color:#4c4c4c;font-size:44px;line-height:1;letter-spacing:-1px;color:#ffffff;background:#d0e6f8;padding:6px 14px;border-radius:10px;justify-self:start;">FOCUS AIR</span>
+        <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;color:#4c4c4c;font-size:44px;line-height:1;letter-spacing:-1px;color:#ffffff;background:#d0e6f8;padding:6px 14px;border-radius:10px;justify-self:start;">FOCUS AIR</span>
         <span class="note" style="font-size:14px;">Website hero word, white on the hero blue</span>
       </div>
     
@@ -224,7 +224,7 @@ body{margin:0}
         <span style="font-weight:600;">Section (web)</span>
         <span class="m">30 / 38</span>
         <span class="m">500</span>
-        <span style="font-family:'Roboto',sans-serif;color:#4c4c4c;font-size:30px;line-height:38px;font-weight:500;color:#355594;">Our Services</span>
+        <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;color:#4c4c4c;font-size:30px;line-height:38px;font-weight:500;color:#355594;">Our Services</span>
         <span class="note" style="font-size:14px;">Website section headings, navy</span>
       </div>
     
@@ -232,15 +232,15 @@ body{margin:0}
         <span style="font-weight:600;">Lead (web)</span>
         <span class="m">18 / 28</span>
         <span class="m">400</span>
-        <span style="font-family:'Inter',sans-serif;font-size:18px;line-height:28px;color:#656879;">Your partner for smarter operations.</span>
-        <span class="note" style="font-size:14px;">Website intro paragraphs, Inter</span>
+        <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;font-size:18px;line-height:28px;color:#656879;">Your partner for smarter operations.</span>
+        <span class="note" style="font-size:14px;">Website intro paragraphs</span>
       </div>
     
       <div class="trow">
         <span style="font-weight:600;">Display</span>
         <span class="m">56 / 64</span>
         <span class="m">700</span>
-        <span style="font-family:'Roboto',sans-serif;color:#4c4c4c;font-size:56px;line-height:64px;font-weight:700;letter-spacing:-.5px;">10,000+</span>
+        <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;color:#4c4c4c;font-size:56px;line-height:64px;font-weight:700;letter-spacing:-.5px;">10,000+</span>
         <span class="note" style="font-size:14px;">Headline numbers only</span>
       </div>
     
@@ -248,7 +248,7 @@ body{margin:0}
         <span style="font-weight:600;">H1</span>
         <span class="m">26 / 32</span>
         <span class="m">500</span>
-        <span style="font-family:'Roboto',sans-serif;color:#4c4c4c;font-size:26px;line-height:32px;font-weight:500;">Operational Board</span>
+        <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;color:#4c4c4c;font-size:26px;line-height:32px;font-weight:500;">Operational Board</span>
         <span class="note" style="font-size:14px;">Page title, one per page</span>
       </div>
     
@@ -256,7 +256,7 @@ body{margin:0}
         <span style="font-weight:600;">H2</span>
         <span class="m">20 / 28</span>
         <span class="m">500</span>
-        <span style="font-family:'Roboto',sans-serif;color:#4c4c4c;font-size:20px;line-height:28px;font-weight:500;">Unassigned Mails</span>
+        <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;color:#4c4c4c;font-size:20px;line-height:28px;font-weight:500;">Unassigned Mails</span>
         <span class="note" style="font-size:14px;">Section and tray titles</span>
       </div>
     
@@ -264,7 +264,7 @@ body{margin:0}
         <span style="font-weight:600;">H3</span>
         <span class="m">18 / 24</span>
         <span class="m">500</span>
-        <span style="font-family:'Roboto',sans-serif;color:#4c4c4c;font-size:18px;line-height:24px;font-weight:500;">Awaiting Customer</span>
+        <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;color:#4c4c4c;font-size:18px;line-height:24px;font-weight:500;">Awaiting Customer</span>
         <span class="note" style="font-size:14px;">Column and group headings</span>
       </div>
     
@@ -272,7 +272,7 @@ body{margin:0}
         <span style="font-weight:600;">Nav</span>
         <span class="m">18 / 24</span>
         <span class="m">400</span>
-        <span style="font-family:'Roboto',sans-serif;color:#4c4c4c;font-size:18px;line-height:24px;color:#676767;">Dashboard</span>
+        <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;color:#4c4c4c;font-size:18px;line-height:24px;color:#676767;">Dashboard</span>
         <span class="note" style="font-size:14px;">Sidebar labels, 500 when active</span>
       </div>
     
@@ -280,7 +280,7 @@ body{margin:0}
         <span style="font-weight:600;">Body large</span>
         <span class="m">16 / 24</span>
         <span class="m">400</span>
-        <span style="font-family:'Roboto',sans-serif;color:#4c4c4c;font-size:16px;line-height:24px;">Fastlog Corp</span>
+        <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;color:#4c4c4c;font-size:16px;line-height:24px;">Fastlog Corp</span>
         <span class="note" style="font-size:14px;">Card first line, input values</span>
       </div>
     
@@ -288,7 +288,7 @@ body{margin:0}
         <span style="font-weight:600;">Body</span>
         <span class="m">14 / 20</span>
         <span class="m">400</span>
-        <span style="font-family:'Roboto',sans-serif;color:#4c4c4c;font-size:14px;line-height:20px;">Cargo is ready at the Bhiwandi warehouse.</span>
+        <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;color:#4c4c4c;font-size:14px;line-height:20px;">Cargo is ready at the Bhiwandi warehouse.</span>
         <span class="note" style="font-size:14px;">Running text in panels and tables</span>
       </div>
     
@@ -296,7 +296,7 @@ body{margin:0}
         <span style="font-weight:600;">Body small</span>
         <span class="m">12 / 16</span>
         <span class="m">400</span>
-        <span style="font-family:'Roboto',sans-serif;color:#4c4c4c;font-size:12px;line-height:16px;letter-spacing:.1px;color:#656879;">Pricing · BLR</span>
+        <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;color:#4c4c4c;font-size:12px;line-height:16px;letter-spacing:.1px;color:#656879;">Pricing · BLR</span>
         <span class="note" style="font-size:14px;">Roles, helper text</span>
       </div>
     
@@ -304,7 +304,7 @@ body{margin:0}
         <span style="font-weight:600;">Data</span>
         <span class="m">15 / 20</span>
         <span class="m">500</span>
-        <span style="font-family:'Roboto',sans-serif;color:#4c4c4c;font-size:15px;line-height:20px;font-weight:500;letter-spacing:.2px;color:#466cb6;">ENQA-26-8006</span>
+        <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;color:#4c4c4c;font-size:15px;line-height:20px;font-weight:500;letter-spacing:.2px;color:#466cb6;">ENQA-26-8006</span>
         <span class="note" style="font-size:14px;">Record IDs, tabular figures</span>
       </div>
     
@@ -312,7 +312,7 @@ body{margin:0}
         <span style="font-weight:600;">Data small</span>
         <span class="m">12 / 16</span>
         <span class="m">500</span>
-        <span style="font-family:'Roboto',sans-serif;color:#4c4c4c;font-size:12px;line-height:16px;font-weight:500;letter-spacing:.2px;color:#466cb6;">18 June 2026 · Dst: BNA</span>
+        <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;color:#4c4c4c;font-size:12px;line-height:16px;font-weight:500;letter-spacing:.2px;color:#466cb6;">18 June 2026 · Dst: BNA</span>
         <span class="note" style="font-size:14px;">Dates and values on a record</span>
       </div>
     
@@ -320,7 +320,7 @@ body{margin:0}
         <span style="font-weight:600;">Label / Button</span>
         <span class="m">13–14 / 16–20</span>
         <span class="m">500</span>
-        <span style="font-family:'Roboto',sans-serif;color:#4c4c4c;font-size:14px;line-height:20px;font-weight:500;letter-spacing:.2px;">Verification</span>
+        <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;color:#4c4c4c;font-size:14px;line-height:20px;font-weight:500;letter-spacing:.2px;">Verification</span>
         <span class="note" style="font-size:14px;">Badges, form labels, buttons</span>
       </div>
     
@@ -328,7 +328,7 @@ body{margin:0}
         <span style="font-weight:600;">Caption</span>
         <span class="m">11 / 14</span>
         <span class="m">500</span>
-        <span style="font-family:'Roboto',sans-serif;color:#4c4c4c;font-size:11px;line-height:14px;font-weight:500;letter-spacing:.3px;">INTAKE</span>
+        <span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;color:#4c4c4c;font-size:11px;line-height:14px;font-weight:500;letter-spacing:.3px;">INTAKE</span>
         <span class="note" style="font-size:14px;">Urgency tags, counts. The floor.</span>
       </div>
     
@@ -432,10 +432,10 @@ body{margin:0}
       <div style="font-size:18px;font-weight:600;">Breakpoints</div>
       <div class="note" style="margin-top:6px;">Proposed for the responsive build.</div>
       <div class="bp lbl" style="border-top:none;font-size:12px;margin-top:20px;"><span>Breakpoint</span><span>Width</span><span>Columns</span><span>Margin</span><span>Navigation</span></div>
-      <div class="bp"><span style="font-weight:600;">Desktop</span><span style="font-family:'Roboto';">1280 px and up</span><span>12</span><span>32 px</span><span>Full sidebar with labels</span></div>
-      <div class="bp"><span style="font-weight:600;">Laptop</span><span style="font-family:'Roboto';">1024–1279 px</span><span>12</span><span>24 px</span><span>Sidebar collapses to 80 px icons</span></div>
-      <div class="bp"><span style="font-weight:600;">Tablet</span><span style="font-family:'Roboto';">768–1023 px</span><span>8</span><span>24 px</span><span>Sidebar opens as a drawer; boards scroll sideways</span></div>
-      <div class="bp"><span style="font-weight:600;">Mobile</span><span style="font-family:'Roboto';">Below 768 px</span><span>4</span><span>16 px</span><span>Top bar with menu; one column, cards stack</span></div>
+      <div class="bp"><span style="font-weight:600;">Desktop</span><span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;">1280 px and up</span><span>12</span><span>32 px</span><span>Full sidebar with labels</span></div>
+      <div class="bp"><span style="font-weight:600;">Laptop</span><span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;">1024–1279 px</span><span>12</span><span>24 px</span><span>Sidebar collapses to 80 px icons</span></div>
+      <div class="bp"><span style="font-weight:600;">Tablet</span><span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;">768–1023 px</span><span>8</span><span>24 px</span><span>Sidebar opens as a drawer; boards scroll sideways</span></div>
+      <div class="bp"><span style="font-weight:600;">Mobile</span><span style="font-family:Roboto, system-ui, -apple-system, Arial, sans-serif;">Below 768 px</span><span>4</span><span>16 px</span><span>Top bar with menu; one column, cards stack</span></div>
     </div>
   </div>
 
