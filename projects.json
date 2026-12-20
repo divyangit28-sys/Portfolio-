@@ -13,7 +13,7 @@
       "role": "Product Designer",
       "format": "End-to-end responsive website",
       "metric": {
-        "value": "40 sec",
+        "value": "55 sec",
         "label": "average time to complete a prescription, target under 60"
       },
       "preview": {
